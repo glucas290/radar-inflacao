@@ -15,6 +15,7 @@ BANCO = Path(__file__).resolve().parents[1] / "data" / "radar.duckdb"
 VARIAVEIS = [
     "ipca_1", "ipca_2", "ipca_12", "media_3", "sazonal",
     "ipca15_1", "ipa_m_1", "ipa_di_2", "dolar_var",
+    "difusao_1", "mes_sin", "mes_cos",
 ]
 
 
@@ -66,6 +67,9 @@ def variaveis_do_mes(mes: pd.Timestamp, dados: dict) -> dict:
         # o IPA-DI de t-1 sai perto da data de corte; uso o de t-2 para não arriscar
         "ipa_di_2": valor("ipa_di", 2),
         "dolar_var": variacao_dolar(dados["dolar"], corte),
+        "difusao_1": valor("difusao", 1),
+        "mes_sin": np.sin(2 * np.pi * mes.month / 12),
+        "mes_cos": np.cos(2 * np.pi * mes.month / 12),
         "real": valor("ipca", 0),
     }
 

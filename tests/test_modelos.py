@@ -8,7 +8,7 @@ from modelos.prever import acrescentar
 
 def dados_falsos(valor_do_futuro: float) -> dict:
     meses = pd.date_range("2000-01-01", "2012-12-01", freq="MS")
-    mensal = pd.DataFrame(0.5, index=meses, columns=["ipca", "ipca15", "ipa_m", "ipa_di"])
+    mensal = pd.DataFrame(0.5, index=meses, columns=["ipca", "ipca15", "ipa_m", "ipa_di", "difusao"])
     mensal.loc["2012-06-01":] = valor_do_futuro
     dias = pd.date_range("2000-01-01", "2012-12-31", freq="D")
     dolar = pd.Series(2.0, index=dias)
@@ -33,6 +33,10 @@ def test_intervalo_espera_erros_suficientes():
     assert intervalo(0.5, [-0.2] * 12 + [0.2] * 12) == (0.3, 0.7)
 
 
+def test_intervalo_so_olha_os_erros_recentes():
+    assert intervalo(0.5, [5.0] * 50 + [0.1] * 36) == (0.4, 0.6)
+
+
 def test_diebold_mariano_favorece_quem_erra_menos():
     gerador = np.random.default_rng(0)
     bom, ruim = gerador.normal(0, 0.1, 200), gerador.normal(0, 0.5, 200)
@@ -44,7 +48,7 @@ def test_diebold_mariano_favorece_quem_erra_menos():
 
 def test_previsao_registrada_nao_e_reescrita(tmp_path):
     arquivo = tmp_path / "previsoes.csv"
-    linha = {"mes_referencia": "2026-12-01", "modelo": "ridge", "valor": 0.5}
+    linha = {"mes_referencia": "2026-12-01", "modelo": "ridge", "versao": 1, "valor": 0.5}
 
     acrescentar(pd.DataFrame([linha]), arquivo)
     depois = acrescentar(pd.DataFrame([{**linha, "valor": 0.9}]), arquivo)

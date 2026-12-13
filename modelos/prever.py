@@ -17,14 +17,16 @@ from modelos.avaliacao import intervalo
 from modelos.previsores import prever_mes
 
 REGISTRO = Path(__file__).resolve().parents[1] / "publicado" / "previsoes.csv"
+# aumentar quando variáveis, modelos ou intervalo mudarem
+VERSAO = 2
 
 
 def acrescentar(novas: pd.DataFrame, arquivo: Path = REGISTRO) -> pd.DataFrame:
-    """Junta só os pares (mês, modelo) que ainda não existem no registro."""
+    """Junta só o que ainda não existe no registro para (mês, modelo, versão)."""
     if arquivo.exists():
         atual = pd.read_csv(arquivo)
-        chaves = set(zip(atual.mes_referencia, atual.modelo))
-        novas = novas[[c not in chaves for c in zip(novas.mes_referencia, novas.modelo)]]
+        chaves = set(zip(atual.mes_referencia, atual.modelo, atual.versao))
+        novas = novas[[c not in chaves for c in zip(novas.mes_referencia, novas.modelo, novas.versao)]]
         novas = pd.concat([atual, novas], ignore_index=True)
     arquivo.parent.mkdir(parents=True, exist_ok=True)
     novas.to_csv(arquivo, index=False)
@@ -46,7 +48,7 @@ def main() -> None:
         linhas.append({
             "mes_referencia": mes.date().isoformat(), "data_previsao": date.today().isoformat(),
             "data_corte": corte.date().isoformat(),
-            "modelo": modelo, "valor": round(valor, 3),
+            "modelo": modelo, "versao": VERSAO, "valor": round(valor, 3),
             "inferior": round(inferior, 3), "superior": round(superior, 3),
         })
     acrescentar(pd.DataFrame(linhas))

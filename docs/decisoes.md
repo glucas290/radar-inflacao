@@ -37,3 +37,8 @@ mês, estimo como fim do mês + 8 dias e marco em `ipca_data_estimada`.
 
 `gold.mart_focus_real` guarda a mediana do Focus na véspera de cada divulgação, que é a
 comparação mais difícil. No backtest, cada previsão é comparada ao Focus da mesma data.
+
+## Registro de previsões com versão
+
+Previsão publicada não é reescrita. Quando o modelo muda, a nova previsão entra com outra
+versão e a antiga continua no arquivo.
