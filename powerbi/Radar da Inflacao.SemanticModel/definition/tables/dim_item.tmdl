@@ -1,0 +1,41 @@
+table dim_item
+	lineageTag: 29ad376c-aba5-5bc9-8b6c-6c8dc01e559c
+
+	column codigo_item
+		dataType: string
+		lineageTag: 92504bc9-9494-5663-85d3-200ae2ebe0ae
+		summarizeBy: none
+		sourceColumn: codigo_item
+
+	column nome_item
+		dataType: string
+		lineageTag: 2d8e40ea-18a5-542e-8979-26aa88c55e6a
+		summarizeBy: none
+		sourceColumn: nome_item
+
+	column nivel
+		dataType: string
+		lineageTag: 423abef4-88fc-5467-8787-4045bef404a4
+		summarizeBy: none
+		sourceColumn: nivel
+
+	column codigo_grupo
+		dataType: string
+		lineageTag: aae3ce89-30d5-5361-9f0a-3606b29f0613
+		summarizeBy: none
+		sourceColumn: codigo_grupo
+
+	column ativo = VAR F = MAX(fato_indicador[mes]) VAR N = dim_item[nome_item] VAR Cods = SELECTCOLUMNS(FILTER(ALLNOBLANKROW(dim_item[codigo_item], dim_item[nome_item], dim_item[nivel]), dim_item[nome_item] = N && dim_item[nivel] = "subitem"), "c", dim_item[codigo_item]) RETURN IF(dim_item[nivel] = "subitem" && NOT ISEMPTY(FILTER(fato_ipca, fato_ipca[mes] = F && fato_ipca[codigo_item] IN Cods)), 1, 0)
+		dataType: int64
+		formatString: 0
+		lineageTag: 868e97d3-deee-5901-9122-647dbdba5dfe
+		summarizeBy: none
+
+	partition dim_item = m
+		mode: import
+		source =
+				let
+				    Fonte = fxCsv("dim_item.csv"),
+				    Tipos = Table.TransformColumnTypes(Fonte, {{"codigo_item", type text}, {"nome_item", type text}, {"nivel", type text}, {"codigo_grupo", type text}}, "en-US")
+				in
+				    Tipos

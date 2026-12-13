@@ -1,0 +1,71 @@
+table metricas
+	lineageTag: fbdfc6f3-1fc9-57f3-8059-1f9aff995d7e
+
+	column modelo
+		dataType: string
+		lineageTag: d43cb356-d751-5652-acf7-b9ddd45ce972
+		summarizeBy: none
+		sourceColumn: modelo
+
+	column periodo
+		dataType: string
+		lineageTag: 6f9b03d1-642c-56c5-ba1c-a023847554eb
+		summarizeBy: none
+		sourceColumn: periodo
+
+	column meses
+		dataType: int64
+		lineageTag: d35f40d1-43c8-526c-89a9-0e2c379d2c2a
+		summarizeBy: none
+		sourceColumn: meses
+
+	column mae
+		dataType: double
+		lineageTag: ae1b28a9-5677-5df6-b93f-d232f801c841
+		summarizeBy: none
+		sourceColumn: mae
+
+	column mae_focus
+		dataType: double
+		lineageTag: abf02554-3895-52a7-8217-4d5be3bca3f0
+		summarizeBy: none
+		sourceColumn: mae_focus
+
+	column vies
+		dataType: double
+		lineageTag: 799c85ef-b979-5373-b063-94d4b2009ff2
+		summarizeBy: none
+		sourceColumn: vies
+
+	column cobertura_80
+		dataType: double
+		lineageTag: 9967459f-fac1-5c46-9efe-82179bc2b6fa
+		summarizeBy: none
+		sourceColumn: cobertura_80
+
+	column vitorias_focus
+		dataType: double
+		lineageTag: 376125bc-b680-5c01-a3c4-3db9ff597811
+		summarizeBy: none
+		sourceColumn: vitorias_focus
+
+	column dm
+		dataType: double
+		lineageTag: ba3f5d15-8d45-58be-9182-8d75aa480ae1
+		summarizeBy: none
+		sourceColumn: dm
+
+	column dm_p
+		dataType: double
+		lineageTag: 12a37c5e-9e9a-549a-a391-303f557350cc
+		summarizeBy: none
+		sourceColumn: dm_p
+
+	partition metricas = m
+		mode: import
+		source =
+				let
+				    Fonte = fxCsv("metricas.csv"),
+				    Tipos = Table.TransformColumnTypes(Fonte, {{"modelo", type text}, {"periodo", type text}, {"meses", Int64.Type}, {"mae", type number}, {"mae_focus", type number}, {"vies", type number}, {"cobertura_80", type number}, {"vitorias_focus", type number}, {"dm", type number}, {"dm_p", type number}}, "en-US")
+				in
+				    Tipos

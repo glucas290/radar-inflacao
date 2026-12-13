@@ -1,0 +1,12 @@
+table 'Gasto Alimentação'
+	lineageTag: b1e7f8a7-fc0a-548c-8732-995b9a3b2eef
+
+	column Gasto
+		dataType: int64
+		lineageTag: b35a31b4-c91d-5766-a371-ee3411befcc0
+		summarizeBy: none
+		sourceColumn: [Gasto]
+
+	partition 'Gasto Alimentação' = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(0, 60, 1), "Gasto", [Value])

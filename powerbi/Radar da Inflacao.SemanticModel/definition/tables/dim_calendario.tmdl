@@ -1,0 +1,66 @@
+table dim_calendario
+	lineageTag: c0d0cb30-4179-5aa0-9ee2-b296e4a517aa
+
+	column mes
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: fe83d1a9-e655-59dc-8b3f-fa63f71e179d
+		summarizeBy: none
+		sourceColumn: mes
+
+	column ano
+		dataType: int64
+		lineageTag: 891cbd0f-67f9-5d9f-9be2-5116328c725d
+		summarizeBy: none
+		sourceColumn: ano
+
+	column numero_mes
+		dataType: int64
+		lineageTag: e230f2bd-8fa6-5244-9cc4-588fa4e1218f
+		summarizeBy: none
+		sourceColumn: numero_mes
+
+	column janela_resumo = VAR F = MAX(fato_indicador[mes]) RETURN IF(dim_calendario[mes] > EDATE(F, -12) && dim_calendario[mes] <= EDATE(F, 1), 1, 0)
+		dataType: int64
+		formatString: 0
+		lineageTag: 73512807-9909-569d-a906-9320f8aa6e26
+		summarizeBy: none
+
+	column janela_filme = VAR F = MAX(fato_indicador[mes]) RETURN IF(dim_calendario[mes] > EDATE(F, -24) && dim_calendario[mes] <= F, 1, 0)
+		dataType: int64
+		formatString: 0
+		lineageTag: 73c12b83-1ba5-58d7-994f-9ff218d264ea
+		summarizeBy: none
+
+	column janela_cenarios = VAR F = MAX(fato_indicador[mes]) RETURN IF(dim_calendario[mes] >= F && dim_calendario[mes] <= EDATE(F, 12), 1, 0)
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d2b10f3-3b97-55a2-aa91-da5594d7eb1e
+		summarizeBy: none
+
+	column janela_hist = VAR F = MAX(fato_indicador[mes]) RETURN IF(dim_calendario[mes] >= DATE(2012, 1, 1) && dim_calendario[mes] <= F, 1, 0)
+		dataType: int64
+		formatString: 0
+		lineageTag: 1172ddc8-9ea3-51e2-9a41-baaec36317b8
+		summarizeBy: none
+
+	column rotulo = FORMAT(dim_calendario[mes], "mmm/yy")
+		dataType: string
+		lineageTag: 60baf3d9-8737-5126-89c9-ea94fc5fa82d
+		summarizeBy: none
+		sortByColumn: mes
+
+	column mes_filtro = IF(dim_calendario[mes] = MAX(fato_indicador[mes]), "Último mês", FORMAT(dim_calendario[mes], "mmm/yy"))
+		dataType: string
+		lineageTag: 60c37a9e-adc4-598a-97f5-ad1bbf481ee1
+		summarizeBy: none
+		sortByColumn: mes
+
+	partition dim_calendario = m
+		mode: import
+		source =
+				let
+				    Fonte = fxCsv("dim_calendario.csv"),
+				    Tipos = Table.TransformColumnTypes(Fonte, {{"mes", type date}, {"ano", Int64.Type}, {"numero_mes", Int64.Type}}, "en-US")
+				in
+				    Tipos

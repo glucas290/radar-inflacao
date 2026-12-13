@@ -1,0 +1,61 @@
+table backtest
+	lineageTag: e8481641-5e86-59f9-83ab-371bf24583a6
+
+	column mes_referencia
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 9f1d403f-7d5a-5f84-9628-2664960cf090
+		summarizeBy: none
+		sourceColumn: mes_referencia
+
+	column data_corte
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: caecd335-10ad-54a5-96d6-66de7d848a74
+		summarizeBy: none
+		sourceColumn: data_corte
+
+	column modelo
+		dataType: string
+		lineageTag: 1b018f7e-d420-5fbf-9246-9a9685d26ab6
+		summarizeBy: none
+		sourceColumn: modelo
+
+	column valor
+		dataType: double
+		lineageTag: ed32df13-b904-5a6c-b77d-0bd0bef71379
+		summarizeBy: none
+		sourceColumn: valor
+
+	column inferior
+		dataType: double
+		lineageTag: f17053fa-7934-5431-b9c3-1faf8d785221
+		summarizeBy: none
+		sourceColumn: inferior
+
+	column superior
+		dataType: double
+		lineageTag: 7df8a4b7-e7d8-575d-a42b-0a378470faa4
+		summarizeBy: none
+		sourceColumn: superior
+
+	column real
+		dataType: double
+		lineageTag: 920119d4-dc29-5413-a877-a75a677a94a2
+		summarizeBy: none
+		sourceColumn: real
+
+	column focus
+		dataType: double
+		lineageTag: 76234c28-6efa-5493-a36b-64f636f68660
+		summarizeBy: none
+		sourceColumn: focus
+
+	partition backtest = m
+		mode: import
+		source =
+				let
+				    Fonte = fxCsv("backtest.csv"),
+				    Tipos = Table.TransformColumnTypes(Fonte, {{"mes_referencia", type date}, {"data_corte", type date}, {"modelo", type text}, {"valor", type number}, {"inferior", type number}, {"superior", type number}, {"real", type number}, {"focus", type number}}, "en-US")
+				in
+				    Tipos

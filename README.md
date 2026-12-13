@@ -11,8 +11,25 @@ Projeto de estudo com dados públicos. As previsões não são recomendação de
 - [x] Modelagem e testes de qualidade (silver e gold)
 - [x] Previsão e backtest
 - [x] Automação
-- [ ] Painel
+- [x] Painel
 - [ ] Publicação
+
+## Painel
+
+Projeto Power BI em `powerbi/` (abrir `Radar da Inflacao.pbip` no Power BI Desktop e clicar
+em **Atualizar**). Os dados vêm dos CSVs públicos deste repositório, sem credencial.
+
+| Tela | Pergunta que responde |
+|---|---|
+| Resumo | Quanto a inflação vai subir? |
+| Vilões do mês | O que mais pesou no mês, por grupo e produto |
+| Quanto subiu? | Quanto um produto subiu contra a inflação geral |
+| O filme dos preços | Como cada grupo se moveu em dois anos |
+| Cenários | Onde a inflação pode estar em um ano |
+| Sua inflação | Quanto ela pesa com os seus gastos |
+| Placar | Quem acertou mais, o modelo ou o mercado |
+
+Há ainda uma tela vertical (`celular`), feita para abrir no telefone. Ela fica fora do menu.
 
 ## Como rodar
 

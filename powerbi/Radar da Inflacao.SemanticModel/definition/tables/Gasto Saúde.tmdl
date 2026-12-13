@@ -1,0 +1,12 @@
+table 'Gasto Saúde'
+	lineageTag: 1abda010-5ded-591b-a53d-5dc343cabd56
+
+	column Gasto
+		dataType: int64
+		lineageTag: 4b42f25d-db46-527b-87f6-5fec32ff9309
+		summarizeBy: none
+		sourceColumn: [Gasto]
+
+	partition 'Gasto Saúde' = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(0, 60, 1), "Gasto", [Value])

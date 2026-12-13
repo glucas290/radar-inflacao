@@ -1,0 +1,48 @@
+table cenarios
+	lineageTag: 703cede6-fa77-5d1c-b2e1-891e791ae204
+
+	column mes_referencia
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: c3f7a640-f317-59ee-89c6-dd0d495c4055
+		summarizeBy: none
+		sourceColumn: mes_referencia
+
+	column horizonte
+		dataType: int64
+		lineageTag: 7fa50853-29de-5bb2-a7c9-5a3360270c66
+		summarizeBy: none
+		sourceColumn: horizonte
+
+	column otimista
+		dataType: double
+		lineageTag: c2218973-ac12-5d8d-acbf-11bb8fccdc72
+		summarizeBy: none
+		sourceColumn: otimista
+
+	column intermediario
+		dataType: double
+		lineageTag: eb697f92-910b-5e82-9542-2fcefc582087
+		summarizeBy: none
+		sourceColumn: intermediario
+
+	column pessimista
+		dataType: double
+		lineageTag: 2f44b94d-c3c0-595e-9bf7-99babbb381af
+		summarizeBy: none
+		sourceColumn: pessimista
+
+	column prob_acima_teto
+		dataType: double
+		lineageTag: c86d24fb-bb37-579b-8c46-43f8367f458a
+		summarizeBy: none
+		sourceColumn: prob_acima_teto
+
+	partition cenarios = m
+		mode: import
+		source =
+				let
+				    Fonte = fxCsv("cenarios.csv"),
+				    Tipos = Table.TransformColumnTypes(Fonte, {{"mes_referencia", type date}, {"horizonte", Int64.Type}, {"otimista", type number}, {"intermediario", type number}, {"pessimista", type number}, {"prob_acima_teto", type number}}, "en-US")
+				in
+				    Tipos

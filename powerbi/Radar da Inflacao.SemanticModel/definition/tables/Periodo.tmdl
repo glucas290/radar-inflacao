@@ -1,0 +1,19 @@
+table Periodo
+	lineageTag: dd8c8cdc-f3b3-5a0c-bc95-c3c55645abd1
+
+	column 'Período'
+		dataType: string
+		lineageTag: 75be4688-212a-52e3-ab3d-beff8e40f3e9
+		summarizeBy: none
+		sourceColumn: [Período]
+		sortByColumn: Meses
+
+	column Meses
+		dataType: int64
+		lineageTag: 4f5fa151-fa88-563e-aa49-7199b46ffa9d
+		summarizeBy: none
+		sourceColumn: [Meses]
+
+	partition Periodo = calculated
+		mode: import
+		source = DATATABLE("Período", STRING, "Meses", INTEGER, {{"12 meses", 12}, {"24 meses", 24}, {"Desde 2020", 999}})

@@ -1,0 +1,12 @@
+table 'Gasto Educação'
+	lineageTag: c662a272-8ff0-5917-b094-4460da6cc468
+
+	column Gasto
+		dataType: int64
+		lineageTag: c97ea496-fdf4-56c8-80e1-7592a51a131c
+		summarizeBy: none
+		sourceColumn: [Gasto]
+
+	partition 'Gasto Educação' = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(0, 60, 1), "Gasto", [Value])

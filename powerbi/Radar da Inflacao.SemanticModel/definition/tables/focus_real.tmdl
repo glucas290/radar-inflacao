@@ -1,0 +1,50 @@
+table focus_real
+	lineageTag: f86e165a-76af-58ff-b783-61188cf3c5c2
+
+	column mes
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 8c4c708d-d2e2-5349-a9f4-52fdfd6ddc42
+		summarizeBy: none
+		sourceColumn: mes
+
+	column ipca_publicado_em
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 35310d4d-def2-5737-ae8e-734ab35f41b6
+		summarizeBy: none
+		sourceColumn: ipca_publicado_em
+
+	column data_coleta
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 2874781b-6053-5fab-b020-87deee79e790
+		summarizeBy: none
+		sourceColumn: data_coleta
+
+	column focus_mediana
+		dataType: double
+		lineageTag: a0849ce8-c792-556f-a822-71aef9d0a04a
+		summarizeBy: none
+		sourceColumn: focus_mediana
+
+	column ipca_real
+		dataType: double
+		lineageTag: 30b727db-d1b5-5ef7-978c-319882adcc0f
+		summarizeBy: none
+		sourceColumn: ipca_real
+
+	column erro
+		dataType: double
+		lineageTag: 9f4601a9-63f7-5412-b8b8-7f89cd3416b8
+		summarizeBy: none
+		sourceColumn: erro
+
+	partition focus_real = m
+		mode: import
+		source =
+				let
+				    Fonte = fxCsv("focus_real.csv"),
+				    Tipos = Table.TransformColumnTypes(Fonte, {{"mes", type date}, {"ipca_publicado_em", type date}, {"data_coleta", type date}, {"focus_mediana", type number}, {"ipca_real", type number}, {"erro", type number}}, "en-US")
+				in
+				    Tipos

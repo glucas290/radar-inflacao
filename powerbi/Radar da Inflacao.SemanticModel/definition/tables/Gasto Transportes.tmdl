@@ -1,0 +1,12 @@
+table 'Gasto Transportes'
+	lineageTag: 5be16a42-551c-541e-91d7-cb3349bb86d9
+
+	column Gasto
+		dataType: int64
+		lineageTag: c243999f-b873-5380-aebc-3bec569280e5
+		summarizeBy: none
+		sourceColumn: [Gasto]
+
+	partition 'Gasto Transportes' = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(0, 60, 1), "Gasto", [Value])

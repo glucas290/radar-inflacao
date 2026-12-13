@@ -1,0 +1,25 @@
+table Modelos
+	lineageTag: aa0d3f51-45f2-5601-bb7c-56908d95b41a
+
+	column codigo
+		dataType: string
+		lineageTag: 54f74e29-0040-5783-9a60-86aca9d67da7
+		summarizeBy: none
+		sourceColumn: [codigo]
+
+	column Modelo
+		dataType: string
+		lineageTag: 0236b6de-783f-5eae-8e58-15bee5319989
+		summarizeBy: none
+		sourceColumn: [Modelo]
+		sortByColumn: ordem
+
+	column ordem
+		dataType: int64
+		lineageTag: 31217833-5ee0-52ae-944d-cb1b376f4ea9
+		summarizeBy: none
+		sourceColumn: [ordem]
+
+	partition Modelos = calculated
+		mode: import
+		source = DATATABLE("codigo", STRING, "Modelo", STRING, "ordem", INTEGER, {{"combinacao", "Combinação", 1}, {"sarima", "SARIMA", 2}, {"ridge", "Ridge", 3}, {"lightgbm", "LightGBM", 4}, {"sazonal", "Sazonal", 5}})

@@ -1,0 +1,41 @@
+table sensibilidade
+	lineageTag: 394596a4-763c-575c-899b-7f16ecc41664
+
+	column fator
+		dataType: string
+		lineageTag: 055a98b9-5f8d-5381-bdeb-a0137b9f76b3
+		summarizeBy: none
+		sourceColumn: fator
+
+	column efeito_por_ponto
+		dataType: double
+		lineageTag: d9ca9224-354d-5550-a873-27d5206a5227
+		summarizeBy: none
+		sourceColumn: efeito_por_ponto
+
+	column inferior
+		dataType: double
+		lineageTag: 544af028-0acf-5777-aa37-bd2d8c29e81b
+		summarizeBy: none
+		sourceColumn: inferior
+
+	column superior
+		dataType: double
+		lineageTag: 8f069ca6-9a21-5bff-baa7-fac281471ad2
+		summarizeBy: none
+		sourceColumn: superior
+
+	column r2
+		dataType: double
+		lineageTag: 6381f6e6-330e-57b2-9ae5-24403276fde7
+		summarizeBy: none
+		sourceColumn: r2
+
+	partition sensibilidade = m
+		mode: import
+		source =
+				let
+				    Fonte = fxCsv("sensibilidade.csv"),
+				    Tipos = Table.TransformColumnTypes(Fonte, {{"fator", type text}, {"efeito_por_ponto", type number}, {"inferior", type number}, {"superior", type number}, {"r2", type number}}, "en-US")
+				in
+				    Tipos

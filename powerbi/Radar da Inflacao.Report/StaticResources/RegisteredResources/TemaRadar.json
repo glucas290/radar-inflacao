@@ -1,0 +1,27 @@
+{
+  "name": "Radar GL",
+  "dataColors": [
+    "#8B5CF6",
+    "#0E9FBC",
+    "#1F9E74",
+    "#E0527A",
+    "#C98500",
+    "#3987E5",
+    "#D95926",
+    "#A78BFA",
+    "#898781"
+  ],
+  "background": "#0D0F1C",
+  "foreground": "#EEF0FF",
+  "tableAccent": "#8B5CF6",
+  "textClasses": {
+    "label": {
+      "color": "#A3A9C2",
+      "fontFace": "Segoe UI"
+    },
+    "callout": {
+      "color": "#EEF0FF",
+      "fontFace": "Segoe UI Semibold"
+    }
+  }
+}

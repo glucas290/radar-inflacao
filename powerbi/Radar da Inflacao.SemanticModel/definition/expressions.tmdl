@@ -1,0 +1,12 @@
+/// Lê um CSV que o pipeline publica no GitHub.
+expression fxCsv =
+		(arquivo as text) as table =>
+		    let
+		        // FONTE: pasta publicado/powerbi do repositório
+		        Resposta = Web.Contents("https://raw.githubusercontent.com/glucas290/radar-inflacao/main/publicado/powerbi/", [RelativePath = arquivo]),
+		        Csv = Csv.Document(Resposta, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		        Cabecalho = Table.PromoteHeaders(Csv, [PromoteAllScalars = true]),
+		        Vazios = Table.ReplaceValue(Cabecalho, "", null, Replacer.ReplaceValue, Table.ColumnNames(Cabecalho))
+		    in
+		        Vazios
+	lineageTag: b0c3687c-0ed9-5bf1-aea2-3bb36ddefa49

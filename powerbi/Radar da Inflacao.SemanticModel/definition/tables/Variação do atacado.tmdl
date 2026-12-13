@@ -1,0 +1,12 @@
+table 'Variação do atacado'
+	lineageTag: 9b4138b7-a1fe-5245-a209-18d85f5a09f7
+
+	column 'Variação'
+		dataType: int64
+		lineageTag: 4b8dd17d-4157-54de-94ab-42036c570e22
+		summarizeBy: none
+		sourceColumn: [Variação]
+
+	partition 'Variação do atacado' = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(-10, 20, 1), "Variação", [Value])

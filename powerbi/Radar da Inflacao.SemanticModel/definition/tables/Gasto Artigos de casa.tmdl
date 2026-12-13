@@ -1,0 +1,12 @@
+table 'Gasto Artigos de casa'
+	lineageTag: b2165b95-b834-5454-8f88-2f760314ef6c
+
+	column Gasto
+		dataType: int64
+		lineageTag: 6bf51fe0-5529-505e-9da3-b65bfb273f79
+		summarizeBy: none
+		sourceColumn: [Gasto]
+
+	partition 'Gasto Artigos de casa' = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(0, 60, 1), "Gasto", [Value])

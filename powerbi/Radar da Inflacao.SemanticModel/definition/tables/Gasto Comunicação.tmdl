@@ -1,0 +1,12 @@
+table 'Gasto Comunicação'
+	lineageTag: aff6a593-d69a-50e5-91e2-6c905094f192
+
+	column Gasto
+		dataType: int64
+		lineageTag: 2c7d00c1-b237-56e6-8fe4-93129f93af18
+		summarizeBy: none
+		sourceColumn: [Gasto]
+
+	partition 'Gasto Comunicação' = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(0, 60, 1), "Gasto", [Value])

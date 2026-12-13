@@ -1,0 +1,31 @@
+relationship fato_ipca_dim_calendario
+	fromColumn: fato_ipca.mes
+	toColumn: dim_calendario.mes
+
+relationship fato_indicador_dim_calendario
+	fromColumn: fato_indicador.mes
+	toColumn: dim_calendario.mes
+
+relationship focus_real_dim_calendario
+	fromColumn: focus_real.mes
+	toColumn: dim_calendario.mes
+
+relationship backtest_dim_calendario
+	fromColumn: backtest.mes_referencia
+	toColumn: dim_calendario.mes
+
+relationship cenarios_dim_calendario
+	fromColumn: cenarios.mes_referencia
+	toColumn: dim_calendario.mes
+
+relationship placar_dim_calendario
+	fromColumn: placar.mes_referencia
+	toColumn: dim_calendario.mes
+
+relationship fato_ipca_dim_item
+	fromColumn: fato_ipca.codigo_item
+	toColumn: dim_item.codigo_item
+
+relationship dim_item_dim_grupo
+	fromColumn: dim_item.codigo_grupo
+	toColumn: dim_grupo.codigo

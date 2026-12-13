@@ -1,0 +1,12 @@
+table 'Gasto Despesas pessoais'
+	lineageTag: 8d752f52-e24a-5fe6-9a84-46c2162b12ba
+
+	column Gasto
+		dataType: int64
+		lineageTag: 1d9c1683-2c06-5a79-98fc-35ad9366eed6
+		summarizeBy: none
+		sourceColumn: [Gasto]
+
+	partition 'Gasto Despesas pessoais' = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(0, 60, 1), "Gasto", [Value])

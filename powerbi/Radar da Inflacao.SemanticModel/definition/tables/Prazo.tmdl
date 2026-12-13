@@ -1,0 +1,19 @@
+table Prazo
+	lineageTag: 10e1835d-e12a-533f-88b1-ee9d2785bf9e
+
+	column Prazo
+		dataType: string
+		lineageTag: 9fa4cf87-4b6f-5db6-966f-e142bfddc978
+		summarizeBy: none
+		sourceColumn: [Prazo]
+		sortByColumn: Meses
+
+	column Meses
+		dataType: int64
+		lineageTag: 7559d5a1-2a60-5106-8490-0034420bd115
+		summarizeBy: none
+		sourceColumn: [Meses]
+
+	partition Prazo = calculated
+		mode: import
+		source = DATATABLE("Prazo", STRING, "Meses", INTEGER, {{"12 meses", 12}, {"5 anos", 60}, {"Desde 2012", 999}})

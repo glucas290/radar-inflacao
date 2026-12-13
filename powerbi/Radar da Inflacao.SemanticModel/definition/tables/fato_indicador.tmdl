@@ -1,0 +1,54 @@
+table fato_indicador
+	lineageTag: 803880a1-5c81-5870-9e84-ebf0592c145b
+
+	column mes
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 0f8d5d60-7b12-5b7d-a993-d2d6c02d31f5
+		summarizeBy: none
+		sourceColumn: mes
+
+	column ipca
+		dataType: double
+		lineageTag: 047fba2e-9cc9-5bad-8ebd-db9969956b4b
+		summarizeBy: none
+		sourceColumn: ipca
+
+	column ipca15
+		dataType: double
+		lineageTag: a1a88e7a-40ed-5fbf-b588-5204a55489f1
+		summarizeBy: none
+		sourceColumn: ipca15
+
+	column difusao
+		dataType: double
+		lineageTag: a8dbd137-96b4-5269-b732-0bfae930043f
+		summarizeBy: none
+		sourceColumn: difusao
+
+	column ipa_m
+		dataType: double
+		lineageTag: de73b164-fce2-5475-815b-6fc696986e14
+		summarizeBy: none
+		sourceColumn: ipa_m
+
+	column ipa_di
+		dataType: double
+		lineageTag: 3c588c13-3fa9-589b-a245-55090e7dd677
+		summarizeBy: none
+		sourceColumn: ipa_di
+
+	column dolar_medio
+		dataType: double
+		lineageTag: 507c91b1-bd93-5ba2-b7f8-530486021e3a
+		summarizeBy: none
+		sourceColumn: dolar_medio
+
+	partition fato_indicador = m
+		mode: import
+		source =
+				let
+				    Fonte = fxCsv("fato_indicador.csv"),
+				    Tipos = Table.TransformColumnTypes(Fonte, {{"mes", type date}, {"ipca", type number}, {"ipca15", type number}, {"difusao", type number}, {"ipa_m", type number}, {"ipa_di", type number}, {"dolar_medio", type number}}, "en-US")
+				in
+				    Tipos

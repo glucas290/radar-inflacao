@@ -1,0 +1,100 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY22SU11",
+      "reportVersionAtImport": {
+        "visual": "1.8.78",
+        "report": "2.0.78",
+        "page": "1.3.78"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "TemaRadar.json",
+      "reportVersionAtImport": {
+        "visual": "1.8.78",
+        "report": "2.0.78",
+        "page": "1.3.78"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY22SU11",
+          "path": "BaseThemes/CY22SU11.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "assinatura.svg",
+          "path": "assinatura.svg",
+          "type": "Image"
+        },
+        {
+          "name": "faixa.svg",
+          "path": "faixa.svg",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_celular.svg",
+          "path": "fundo_celular.svg",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_cenarios.svg",
+          "path": "fundo_cenarios.svg",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_filme.svg",
+          "path": "fundo_filme.svg",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_placar.svg",
+          "path": "fundo_placar.svg",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_quanto.svg",
+          "path": "fundo_quanto.svg",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_resumo.svg",
+          "path": "fundo_resumo.svg",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_sua.svg",
+          "path": "fundo_sua.svg",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_viloes.svg",
+          "path": "fundo_viloes.svg",
+          "type": "Image"
+        },
+        {
+          "name": "TemaRadar.json",
+          "path": "TemaRadar.json",
+          "type": "CustomTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useEnhancedTooltips": false
+  }
+}

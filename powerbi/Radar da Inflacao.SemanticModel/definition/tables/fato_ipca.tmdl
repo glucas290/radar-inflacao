@@ -1,0 +1,36 @@
+table fato_ipca
+	lineageTag: 6fb7c24a-cf18-5db5-9dc3-eaac625758bb
+
+	column mes
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 2a812f41-7085-5650-94e3-d93ac44da7df
+		summarizeBy: none
+		sourceColumn: mes
+
+	column codigo_item
+		dataType: string
+		lineageTag: 1c47df2b-76b8-53b2-90a3-578dd5b1574c
+		summarizeBy: none
+		sourceColumn: codigo_item
+
+	column variacao
+		dataType: double
+		lineageTag: 25acea32-592d-5a2a-964f-01cd7eee2361
+		summarizeBy: none
+		sourceColumn: variacao
+
+	column peso
+		dataType: double
+		lineageTag: 2ccd42c6-c0c7-5e16-ac0a-e47380cac9c2
+		summarizeBy: none
+		sourceColumn: peso
+
+	partition fato_ipca = m
+		mode: import
+		source =
+				let
+				    Fonte = fxCsv("fato_ipca.csv"),
+				    Tipos = Table.TransformColumnTypes(Fonte, {{"mes", type date}, {"codigo_item", type text}, {"variacao", type number}, {"peso", type number}}, "en-US")
+				in
+				    Tipos

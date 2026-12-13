@@ -1,0 +1,24 @@
+table dim_grupo
+	lineageTag: 83b3bbb9-c684-553b-a347-07377f3b3fb2
+
+	column codigo
+		dataType: string
+		lineageTag: af1b13fe-9834-59da-9983-8c9738c34af2
+		summarizeBy: none
+		sourceColumn: codigo
+
+	column grupo
+		dataType: string
+		lineageTag: ebcf8ede-e409-5531-a1db-a372788e7564
+		summarizeBy: none
+		sourceColumn: grupo
+
+	partition dim_grupo = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.SelectRows(fxCsv("dim_item.csv"), each [nivel] = "grupo"),
+				    Colunas = Table.RenameColumns(Table.SelectColumns(Fonte, {"codigo_item", "nome_item"}), {{"codigo_item", "codigo"}, {"nome_item", "grupo"}}),
+				    Tipos = Table.TransformColumnTypes(Colunas, {{"codigo", type text}, {"grupo", type text}})
+				in
+				    Tipos

@@ -1,0 +1,36 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table dim_calendario
+ref table dim_item
+ref table fato_ipca
+ref table fato_indicador
+ref table focus_real
+ref table backtest
+ref table metricas
+ref table cenarios
+ref table sensibilidade
+ref table placar
+ref table dim_grupo
+ref table Periodo
+ref table Prazo
+ref table Modelos
+ref table 'Variação do dólar'
+ref table 'Variação do atacado'
+ref table 'Gasto Alimentação'
+ref table 'Gasto Habitação'
+ref table 'Gasto Artigos de casa'
+ref table 'Gasto Vestuário'
+ref table 'Gasto Transportes'
+ref table 'Gasto Saúde'
+ref table 'Gasto Despesas pessoais'
+ref table 'Gasto Educação'
+ref table 'Gasto Comunicação'
+ref table Medidas

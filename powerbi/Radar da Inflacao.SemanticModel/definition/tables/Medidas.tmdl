@@ -1,0 +1,187 @@
+table Medidas
+	lineageTag: 949b36cf-7a35-5b09-91ba-56dc25afc88c
+
+	measure 'IPCA 12 meses' = VAR Fim = CALCULATE(MAX(fato_indicador[mes]), REMOVEFILTERS()) RETURN PRODUCTX(FILTER(ALL(fato_indicador), fato_indicador[mes] > EDATE(Fim, -12)), 1 + fato_indicador[ipca] / 100) - 1
+		formatString: 0.00%
+		lineageTag: 799ef182-22b3-5f4d-ba00-fc92607c873b
+
+	measure 'Modelo próximo mês' = VAR M = CALCULATE(MAX(placar[mes_referencia]), REMOVEFILTERS()) VAR V = CALCULATE(MAX(placar[versao]), REMOVEFILTERS(), placar[modelo] = "combinacao", placar[mes_referencia] = M) RETURN CALCULATE(MAX(placar[previsto]), REMOVEFILTERS(dim_calendario), placar[modelo] = "combinacao", placar[mes_referencia] = M, placar[versao] = V)
+		formatString: 0.00"%"
+		lineageTag: 52266d03-bd5e-5ce2-ade1-e6dd3cc27d8c
+
+	measure 'Focus próximo mês' = VAR M = CALCULATE(MAX(placar[mes_referencia]), REMOVEFILTERS()) VAR V = CALCULATE(MAX(placar[versao]), REMOVEFILTERS(), placar[modelo] = "combinacao", placar[mes_referencia] = M) RETURN CALCULATE(MAX(placar[focus]), REMOVEFILTERS(dim_calendario), placar[modelo] = "combinacao", placar[mes_referencia] = M, placar[versao] = V)
+		formatString: 0.00"%"
+		lineageTag: 066f6c4e-449a-5c3d-bb55-1bfd1ee2e11b
+
+	measure 'Faixa do modelo' = VAR M = CALCULATE(MAX(placar[mes_referencia]), REMOVEFILTERS()) VAR V = CALCULATE(MAX(placar[versao]), REMOVEFILTERS(), placar[modelo] = "combinacao", placar[mes_referencia] = M) RETURN "Faixa: " & FORMAT(CALCULATE(MAX(placar[inferior]), REMOVEFILTERS(dim_calendario), placar[modelo] = "combinacao", placar[mes_referencia] = M, placar[versao] = V), "0.00") & " a " & FORMAT(CALCULATE(MAX(placar[superior]), REMOVEFILTERS(dim_calendario), placar[modelo] = "combinacao", placar[mes_referencia] = M, placar[versao] = V), "0.00") & "%"
+		lineageTag: 8f31fa75-106d-507b-b14a-22a9fafe65a4
+
+	measure 'Chance acima do teto' = CALCULATE(MAX(cenarios[prob_acima_teto]), REMOVEFILTERS(), cenarios[horizonte] = 12)
+		formatString: 0%
+		lineageTag: ba30e570-7a9c-529f-96b7-3ad94a5cf5e1
+
+	measure 'Atualização' = VAR Fim = CALCULATE(MAX(fato_indicador[mes]), REMOVEFILTERS()) RETURN "Dados até " & FORMAT(Fim, "mmm/yy")
+		lineageTag: 99e929c9-81f7-592a-8b96-8f93ca116bf4
+
+	measure 'IPCA real' = SUM(fato_indicador[ipca])
+		formatString: 0.00"%"
+		lineageTag: a7b71844-d9b9-5f9c-8fde-97f3904dac7b
+
+	measure Modelo = VAR Passado = CALCULATE(MAX(backtest[valor]), backtest[modelo] = "combinacao") VAR V = CALCULATE(MAX(placar[versao]), REMOVEFILTERS(placar[versao]), placar[modelo] = "combinacao") VAR P = CALCULATE(MAX(placar[previsto]), placar[modelo] = "combinacao", placar[versao] = V) RETURN COALESCE(Passado, P)
+		formatString: 0.00"%"
+		lineageTag: ae11b66c-7ecd-5e34-bc17-19e4c6d69478
+
+	measure 'Mercado (Focus)' = COALESCE(CALCULATE(MAX(backtest[focus]), backtest[modelo] = "combinacao"), MAX(placar[focus]))
+		formatString: 0.00"%"
+		lineageTag: 9c726633-a4f8-5d40-91f0-8b5ffdec94d1
+
+	measure 'Impacto no mês' = VAR Fim = CALCULATE(MAX(fato_indicador[mes]), REMOVEFILTERS()) VAR Ref = IF(ISFILTERED(dim_calendario[mes_filtro]), MAX(dim_calendario[mes]), Fim) RETURN CALCULATE(SUMX(fato_ipca, fato_ipca[variacao] * fato_ipca[peso] / 100), REMOVEFILTERS(dim_calendario), fato_ipca[mes] = Ref)
+		formatString: +0.00;-0.00;0.00
+		lineageTag: d627ac28-3bb0-5742-83e1-bffd588a2d8e
+
+	measure 'Impacto destaque' = VAR V = [Impacto no mês] VAR Sub = FILTER(ALL(dim_item[codigo_item], dim_item[nome_item], dim_item[nivel]), dim_item[nivel] = "subitem") VAR Alto = RANKX(Sub, [Impacto no mês], V, DESC) VAR Baixo = RANKX(Sub, [Impacto no mês], V, ASC) RETURN IF(NOT ISBLANK(V) && (Alto <= 6 || Baixo <= 4), V)
+		formatString: +0.00;-0.00;0.00
+		lineageTag: fc4507e3-a9b2-5c8e-af04-b7ce887d185b
+
+	measure 'Cor do impacto' = IF([Impacto no mês] >= 0, "#E0527A", "#1F9E74")
+		lineageTag: 9c489be8-6bcf-5c68-861c-ba53aef18e30
+
+	measure 'Impacto do grupo' = CALCULATE([Impacto no mês], dim_item[nivel] = "grupo")
+		formatString: +0.00;-0.00;0.00
+		lineageTag: ee2d60f3-1c17-5c65-95d8-640dac5d9129
+
+	measure 'Cor do impacto do grupo' = IF([Impacto do grupo] >= 0, "#E0527A", "#1F9E74")
+		lineageTag: 360dcd3e-9c8f-552e-8fcf-4c059c1841eb
+
+	measure 'Mês dos vilões' = VAR Fim = CALCULATE(MAX(fato_indicador[mes]), REMOVEFILTERS()) VAR Ref = IF(ISFILTERED(dim_calendario[mes_filtro]), MAX(dim_calendario[mes]), Fim) RETURN "Pontos no IPCA de " & FORMAT(Ref, "mmm/yy") & ". Rosa subiu, verde segurou."
+		lineageTag: 40d980de-2516-525e-8d57-98f40f509925
+
+	measure 'Título vilões' = VAR Fim = CALCULATE(MAX(fato_indicador[mes]), REMOVEFILTERS()) VAR Ref = IF(ISFILTERED(dim_calendario[mes_filtro]), MAX(dim_calendario[mes]), Fim) RETURN "Pontos no IPCA de " & FORMAT(Ref, "mmmm") & " de " & YEAR(Ref) & ". Rosa puxou para cima, verde segurou."
+		lineageTag: 8ce2d33a-eacb-59df-90ca-d2cc0e064ec5
+
+	measure 'Dica nome' = COALESCE(SELECTEDVALUE(dim_grupo[grupo]), SELECTEDVALUE(dim_item[nome_item]))
+		lineageTag: ba3051e8-5ec5-573c-81d6-4d21dc932cc9
+
+	measure 'Dica no mês' = VAR Fim = CALCULATE(MAX(fato_indicador[mes]), REMOVEFILTERS()) VAR Ref = IF(ISFILTERED(dim_calendario[mes_filtro]), MAX(dim_calendario[mes]), Fim) RETURN IF(HASONEVALUE(dim_item[nome_item]), CALCULATE(AVERAGE(fato_ipca[variacao]), REMOVEFILTERS(dim_calendario), fato_ipca[mes] = Ref), CALCULATE(CALCULATE(AVERAGE(fato_ipca[variacao]), REMOVEFILTERS(dim_calendario), fato_ipca[mes] = Ref), dim_item[nivel] = "grupo"))
+		formatString: 0.00"%"
+		lineageTag: b4d06071-c1e4-5372-9ec0-9302f3d08f64
+
+	measure 'Dica 12 meses' = VAR Fim = CALCULATE(MAX(fato_indicador[mes]), REMOVEFILTERS()) VAR Ref = IF(ISFILTERED(dim_calendario[mes_filtro]), MAX(dim_calendario[mes]), Fim) RETURN IF(HASONEVALUE(dim_item[nome_item]), CALCULATE(PRODUCTX(VALUES(fato_ipca[mes]), 1 + CALCULATE(AVERAGE(fato_ipca[variacao])) / 100) - 1, REMOVEFILTERS(dim_calendario), fato_ipca[mes] > EDATE(Ref, -12), fato_ipca[mes] <= Ref), CALCULATE(CALCULATE(PRODUCTX(VALUES(fato_ipca[mes]), 1 + CALCULATE(AVERAGE(fato_ipca[variacao])) / 100) - 1, REMOVEFILTERS(dim_calendario), fato_ipca[mes] > EDATE(Ref, -12), fato_ipca[mes] <= Ref), dim_item[nivel] = "grupo"))
+		formatString: 0.0%
+		lineageTag: 2d91bd82-bcd5-5dcf-8396-9d499f1bf958
+
+	measure 'Dica peso' = VAR Fim = CALCULATE(MAX(fato_indicador[mes]), REMOVEFILTERS()) VAR Ref = IF(ISFILTERED(dim_calendario[mes_filtro]), MAX(dim_calendario[mes]), Fim) RETURN IF(HASONEVALUE(dim_item[nome_item]), CALCULATE(AVERAGE(fato_ipca[peso]), REMOVEFILTERS(dim_calendario), fato_ipca[mes] = Ref), CALCULATE(CALCULATE(AVERAGE(fato_ipca[peso]), REMOVEFILTERS(dim_calendario), fato_ipca[mes] = Ref), dim_item[nivel] = "grupo"))
+		formatString: 0.00"%"
+		lineageTag: bf463d12-200a-50e2-bfd2-bf666c4df8af
+
+	measure 'Preço do produto' = VAR Fim = CALCULATE(MAX(fato_indicador[mes]), REMOVEFILTERS()) VAR N = SELECTEDVALUE(Prazo[Meses], 60) VAR Ini = IF(N = 999, DATE(2012, 1, 1), EDATE(Fim, 1 - N)) VAR M = MAX(dim_calendario[mes]) RETURN IF(HASONEVALUE(dim_item[nome_item]) && M >= Ini && M <= Fim, CALCULATE(PRODUCTX(VALUES(fato_ipca[mes]), 1 + CALCULATE(AVERAGE(fato_ipca[variacao])) / 100), REMOVEFILTERS(dim_calendario), fato_ipca[mes] >= Ini, fato_ipca[mes] <= M) - 1)
+		formatString: 0%
+		lineageTag: 8fe9c14b-1271-511d-8ed1-3c4d7637226e
+
+	measure 'IPCA no período' = VAR Fim = CALCULATE(MAX(fato_indicador[mes]), REMOVEFILTERS()) VAR N = SELECTEDVALUE(Prazo[Meses], 60) VAR Ini = IF(N = 999, DATE(2012, 1, 1), EDATE(Fim, 1 - N)) VAR M = MAX(dim_calendario[mes]) RETURN IF(M >= Ini && M <= Fim, CALCULATE(PRODUCTX(VALUES(fato_ipca[mes]), 1 + CALCULATE(AVERAGE(fato_ipca[variacao])) / 100), REMOVEFILTERS(dim_calendario), fato_ipca[mes] >= Ini, fato_ipca[mes] <= M, REMOVEFILTERS(dim_item), fato_ipca[codigo_item] = "0") - 1)
+		formatString: 0%
+		lineageTag: d229d1eb-ef89-5639-b093-7057a2107c81
+
+	measure 'Produto acumulado' = VAR Fim = CALCULATE(MAX(fato_indicador[mes]), REMOVEFILTERS()) VAR N = SELECTEDVALUE(Prazo[Meses], 60) VAR Ini = IF(N = 999, DATE(2012, 1, 1), EDATE(Fim, 1 - N)) VAR M = Fim RETURN IF(HASONEVALUE(dim_item[nome_item]), CALCULATE(PRODUCTX(VALUES(fato_ipca[mes]), 1 + CALCULATE(AVERAGE(fato_ipca[variacao])) / 100), REMOVEFILTERS(dim_calendario), fato_ipca[mes] >= Ini, fato_ipca[mes] <= M) - 1)
+		formatString: 0.0%
+		lineageTag: bd9439ee-1f58-55af-9b11-9217c0b590a4
+
+	measure 'IPCA acumulado' = VAR Fim = CALCULATE(MAX(fato_indicador[mes]), REMOVEFILTERS()) VAR N = SELECTEDVALUE(Prazo[Meses], 60) VAR Ini = IF(N = 999, DATE(2012, 1, 1), EDATE(Fim, 1 - N)) VAR M = Fim RETURN CALCULATE(PRODUCTX(VALUES(fato_ipca[mes]), 1 + CALCULATE(AVERAGE(fato_ipca[variacao])) / 100), REMOVEFILTERS(dim_calendario), fato_ipca[mes] >= Ini, fato_ipca[mes] <= M, REMOVEFILTERS(dim_item), fato_ipca[codigo_item] = "0") - 1
+		formatString: 0.0%
+		lineageTag: 60be2578-1f8d-5e21-a924-76025d5815e6
+
+	measure 'R$ 100 viraram' = 100 * (1 + [Produto acumulado])
+		formatString: "R$ "#,0
+		lineageTag: 979b01e0-205e-5551-be90-def3cbb4ad5c
+
+	measure 'Nome do produto' = IF(HASONEVALUE(dim_item[nome_item]), SELECTEDVALUE(dim_item[nome_item]), "Escolha um produto")
+		lineageTag: d8b122ee-f0ae-5094-aa52-4247113c66a4
+
+	measure 'Alta no mês' = MAX(fato_ipca[variacao])
+		formatString: 0.00"%"
+		lineageTag: ecc9be02-2c3d-5b8a-a9ff-fc104727998a
+
+	measure 'Alta em 12 meses' = VAR M = MAX(dim_calendario[mes]) VAR J = FILTER(ALL(dim_calendario), dim_calendario[mes] > EDATE(M, -12) && dim_calendario[mes] <= M) RETURN IF(NOT ISBLANK([Alta no mês]), (PRODUCTX(J, 1 + CALCULATE(MAX(fato_ipca[variacao])) / 100) - 1) * 100)
+		formatString: 0.00"%"
+		lineageTag: 51d7f728-6d1e-5f2e-b61d-766e6db5dfa5
+
+	measure 'Peso no orçamento' = MAX(fato_ipca[peso])
+		formatString: 0.00"%"
+		lineageTag: 1b45c01e-0f04-5a42-9a59-ea25fceaf3f8
+
+	measure 'Cor do grupo' = SWITCH(SELECTEDVALUE(dim_item[nome_item]), "Alimentação e bebidas", "#E0527A", "Habitação", "#8B5CF6", "Artigos de residência", "#A78BFA", "Vestuário", "#898781", "Transportes", "#0E9FBC", "Saúde e cuidados pessoais", "#1F9E74", "Despesas pessoais", "#C98500", "Educação", "#3987E5", "Comunicação", "#D95926")
+		lineageTag: d564ecc7-27dc-5712-acbc-2fb0424a783b
+
+	measure Otimista = VAR Fim = CALCULATE(MAX(fato_indicador[mes]), REMOVEFILTERS()) VAR M = SELECTEDVALUE(dim_calendario[mes]) RETURN IF(M = Fim, [IPCA 12 meses] * 100, MAX(cenarios[otimista]))
+		formatString: 0.00"%"
+		lineageTag: b1bfc44c-e49b-5b9e-8821-d304d4e7239f
+
+	measure 'R$ 1.000 otimista' = 1000 * (1 + CALCULATE(MAX(cenarios[otimista]), REMOVEFILTERS(), cenarios[horizonte] = 12) / 100)
+		formatString: "R$ "#,0
+		lineageTag: b6e28684-3af4-5038-9908-f01465347597
+
+	measure 'Intermediário' = VAR Fim = CALCULATE(MAX(fato_indicador[mes]), REMOVEFILTERS()) VAR M = SELECTEDVALUE(dim_calendario[mes]) RETURN IF(M = Fim, [IPCA 12 meses] * 100, MAX(cenarios[intermediario]))
+		formatString: 0.00"%"
+		lineageTag: 24c60c8d-6b46-5781-aced-24db8899f11f
+
+	measure 'R$ 1.000 intermediário' = 1000 * (1 + CALCULATE(MAX(cenarios[intermediario]), REMOVEFILTERS(), cenarios[horizonte] = 12) / 100)
+		formatString: "R$ "#,0
+		lineageTag: a4f6f092-6861-5019-8a44-c328989a4642
+
+	measure Pessimista = VAR Fim = CALCULATE(MAX(fato_indicador[mes]), REMOVEFILTERS()) VAR M = SELECTEDVALUE(dim_calendario[mes]) RETURN IF(M = Fim, [IPCA 12 meses] * 100, MAX(cenarios[pessimista]))
+		formatString: 0.00"%"
+		lineageTag: 46c9eb0d-39e8-5ecc-9ab2-7be8dfbf72b5
+
+	measure 'R$ 1.000 pessimista' = 1000 * (1 + CALCULATE(MAX(cenarios[pessimista]), REMOVEFILTERS(), cenarios[horizonte] = 12) / 100)
+		formatString: "R$ "#,0
+		lineageTag: 94c98302-808c-57f2-a376-69f9e0292a11
+
+	measure 'Teto da meta' = IF(NOT ISBLANK([Intermediário]), 4.5)
+		formatString: 0.00"%"
+		lineageTag: 667245e6-b543-5242-8dc9-7a8a44d4c1ec
+
+	measure 'Efeito do dólar' = SELECTEDVALUE('Variação do dólar'[Variação], 0) * CALCULATE(MAX(sensibilidade[efeito_por_ponto]), sensibilidade[fator] = "dolar")
+		formatString: +0.00" p.p.";-0.00" p.p.";0.00" p.p."
+		lineageTag: 076c83f5-f8aa-596b-a8d4-def5a116e12d
+
+	measure 'Efeito do atacado' = SELECTEDVALUE('Variação do atacado'[Variação], 0) * CALCULATE(MAX(sensibilidade[efeito_por_ponto]), sensibilidade[fator] = "ipa_m")
+		formatString: +0.00" p.p.";-0.00" p.p.";0.00" p.p."
+		lineageTag: 5265cb9e-ce1b-512f-ad8d-fbb256f0142a
+
+	measure 'Sua inflação' = VAR Fim = CALCULATE(MAX(fato_indicador[mes]), REMOVEFILTERS()) VAR W1 = SELECTEDVALUE('Gasto Alimentação'[Gasto], 22) VAR A1 = CALCULATE(PRODUCTX(FILTER(fato_ipca, fato_ipca[mes] > EDATE(Fim, -12)), 1 + fato_ipca[variacao] / 100) - 1, REMOVEFILTERS(dim_item), fato_ipca[codigo_item] = "1") VAR W2 = SELECTEDVALUE('Gasto Habitação'[Gasto], 15) VAR A2 = CALCULATE(PRODUCTX(FILTER(fato_ipca, fato_ipca[mes] > EDATE(Fim, -12)), 1 + fato_ipca[variacao] / 100) - 1, REMOVEFILTERS(dim_item), fato_ipca[codigo_item] = "2") VAR W3 = SELECTEDVALUE('Gasto Artigos de casa'[Gasto], 4) VAR A3 = CALCULATE(PRODUCTX(FILTER(fato_ipca, fato_ipca[mes] > EDATE(Fim, -12)), 1 + fato_ipca[variacao] / 100) - 1, REMOVEFILTERS(dim_item), fato_ipca[codigo_item] = "3") VAR W4 = SELECTEDVALUE('Gasto Vestuário'[Gasto], 5) VAR A4 = CALCULATE(PRODUCTX(FILTER(fato_ipca, fato_ipca[mes] > EDATE(Fim, -12)), 1 + fato_ipca[variacao] / 100) - 1, REMOVEFILTERS(dim_item), fato_ipca[codigo_item] = "4") VAR W5 = SELECTEDVALUE('Gasto Transportes'[Gasto], 20) VAR A5 = CALCULATE(PRODUCTX(FILTER(fato_ipca, fato_ipca[mes] > EDATE(Fim, -12)), 1 + fato_ipca[variacao] / 100) - 1, REMOVEFILTERS(dim_item), fato_ipca[codigo_item] = "5") VAR W6 = SELECTEDVALUE('Gasto Saúde'[Gasto], 14) VAR A6 = CALCULATE(PRODUCTX(FILTER(fato_ipca, fato_ipca[mes] > EDATE(Fim, -12)), 1 + fato_ipca[variacao] / 100) - 1, REMOVEFILTERS(dim_item), fato_ipca[codigo_item] = "6") VAR W7 = SELECTEDVALUE('Gasto Despesas pessoais'[Gasto], 10) VAR A7 = CALCULATE(PRODUCTX(FILTER(fato_ipca, fato_ipca[mes] > EDATE(Fim, -12)), 1 + fato_ipca[variacao] / 100) - 1, REMOVEFILTERS(dim_item), fato_ipca[codigo_item] = "7") VAR W8 = SELECTEDVALUE('Gasto Educação'[Gasto], 6) VAR A8 = CALCULATE(PRODUCTX(FILTER(fato_ipca, fato_ipca[mes] > EDATE(Fim, -12)), 1 + fato_ipca[variacao] / 100) - 1, REMOVEFILTERS(dim_item), fato_ipca[codigo_item] = "8") VAR W9 = SELECTEDVALUE('Gasto Comunicação'[Gasto], 4) VAR A9 = CALCULATE(PRODUCTX(FILTER(fato_ipca, fato_ipca[mes] > EDATE(Fim, -12)), 1 + fato_ipca[variacao] / 100) - 1, REMOVEFILTERS(dim_item), fato_ipca[codigo_item] = "9") RETURN DIVIDE(W1 * A1 + W2 * A2 + W3 * A3 + W4 * A4 + W5 * A5 + W6 * A6 + W7 * A7 + W8 * A8 + W9 * A9, W1 + W2 + W3 + W4 + W5 + W6 + W7 + W8 + W9)
+		formatString: 0.00%
+		lineageTag: fe01fe13-9c8e-543b-a72c-d898edf18deb
+
+	measure 'Real no placar' = VAR Fim = CALCULATE(MAX(fato_indicador[mes]), REMOVEFILTERS()) VAR N = SELECTEDVALUE(Periodo[Meses], 12) VAR Ini = IF(N = 999, DATE(2020, 1, 1), EDATE(Fim, 1 - N)) VAR Cod = SELECTEDVALUE(Modelos[codigo], "combinacao") VAR M = SELECTEDVALUE(dim_calendario[mes]) RETURN IF(M >= Ini && M <= Fim, MAX(fato_indicador[ipca]))
+		formatString: 0.00"%"
+		lineageTag: 8309393c-f413-5ae4-b823-822274a71941
+
+	measure 'Modelo no placar' = VAR Fim = CALCULATE(MAX(fato_indicador[mes]), REMOVEFILTERS()) VAR N = SELECTEDVALUE(Periodo[Meses], 12) VAR Ini = IF(N = 999, DATE(2020, 1, 1), EDATE(Fim, 1 - N)) VAR Cod = SELECTEDVALUE(Modelos[codigo], "combinacao") VAR M = SELECTEDVALUE(dim_calendario[mes]) RETURN IF(M >= Ini && M <= Fim, CALCULATE(MAX(backtest[valor]), backtest[modelo] = Cod))
+		formatString: 0.00"%"
+		lineageTag: d9b9a680-caa7-5989-998e-4afc37e6f145
+
+	measure 'Focus no placar' = VAR Fim = CALCULATE(MAX(fato_indicador[mes]), REMOVEFILTERS()) VAR N = SELECTEDVALUE(Periodo[Meses], 12) VAR Ini = IF(N = 999, DATE(2020, 1, 1), EDATE(Fim, 1 - N)) VAR Cod = SELECTEDVALUE(Modelos[codigo], "combinacao") VAR M = SELECTEDVALUE(dim_calendario[mes]) RETURN IF(M >= Ini && M <= Fim, CALCULATE(MAX(backtest[focus]), backtest[modelo] = Cod))
+		formatString: 0.00"%"
+		lineageTag: f3782376-ee84-571f-b24d-30b966a99eaf
+
+	measure 'Meses modelo mais perto' = VAR Fim = CALCULATE(MAX(fato_indicador[mes]), REMOVEFILTERS()) VAR N = SELECTEDVALUE(Periodo[Meses], 12) VAR Ini = IF(N = 999, DATE(2020, 1, 1), EDATE(Fim, 1 - N)) VAR Cod = SELECTEDVALUE(Modelos[codigo], "combinacao") VAR J = FILTER(ALL(backtest), backtest[modelo] = Cod && backtest[mes_referencia] >= Ini && backtest[mes_referencia] <= Fim && NOT ISBLANK(backtest[real])) RETURN COUNTROWS(FILTER(J, ABS(backtest[valor] - backtest[real]) < ABS(backtest[focus] - backtest[real])))
+		formatString: 0
+		lineageTag: 74087d49-9274-5bd7-b7ef-4a6a4fdb8f4c
+
+	measure 'Meses Focus mais perto' = VAR Fim = CALCULATE(MAX(fato_indicador[mes]), REMOVEFILTERS()) VAR N = SELECTEDVALUE(Periodo[Meses], 12) VAR Ini = IF(N = 999, DATE(2020, 1, 1), EDATE(Fim, 1 - N)) VAR Cod = SELECTEDVALUE(Modelos[codigo], "combinacao") VAR J = FILTER(ALL(backtest), backtest[modelo] = Cod && backtest[mes_referencia] >= Ini && backtest[mes_referencia] <= Fim && NOT ISBLANK(backtest[real])) RETURN COUNTROWS(FILTER(J, ABS(backtest[valor] - backtest[real]) >= ABS(backtest[focus] - backtest[real])))
+		formatString: 0
+		lineageTag: f78284d2-10fc-5d49-a3d6-72f577f93b2b
+
+	measure 'Erro médio' = VAR Fim = CALCULATE(MAX(fato_indicador[mes]), REMOVEFILTERS()) VAR N = SELECTEDVALUE(Periodo[Meses], 12) VAR Ini = IF(N = 999, DATE(2020, 1, 1), EDATE(Fim, 1 - N)) VAR Cod = SELECTEDVALUE(Modelos[codigo], "combinacao") VAR J = FILTER(ALL(backtest), backtest[modelo] = Cod && backtest[mes_referencia] >= Ini && backtest[mes_referencia] <= Fim && NOT ISBLANK(backtest[real])) RETURN FORMAT(AVERAGEX(J, ABS(backtest[valor] - backtest[real])), "0.00") & " x " & FORMAT(AVERAGEX(J, ABS(backtest[focus] - backtest[real])), "0.00")
+		lineageTag: 6c398a7f-d47f-5d9c-8a55-476cc1922954
+
+	column Coluna
+		isHidden
+		dataType: string
+		lineageTag: bf6f3f73-da86-5a6c-b224-9234b6f20477
+		summarizeBy: none
+		sourceColumn: [Coluna]
+
+	partition Medidas = calculated
+		mode: import
+		source = ROW("Coluna", BLANK())

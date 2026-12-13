@@ -1,0 +1,12 @@
+table 'Gasto Vestuário'
+	lineageTag: 15a6ae38-4879-5416-91d4-11a427b0b9a3
+
+	column Gasto
+		dataType: int64
+		lineageTag: 5dcf9e86-61c4-5921-b3f4-a22d11defbae
+		summarizeBy: none
+		sourceColumn: [Gasto]
+
+	partition 'Gasto Vestuário' = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(0, 60, 1), "Gasto", [Value])

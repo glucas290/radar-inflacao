@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Radar da Inflação"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "876753ba-9785-5992-acbd-df2b32e58da8"
+  }
+}
