@@ -21,12 +21,15 @@ REGISTRO = Path(__file__).resolve().parents[1] / "publicado" / "previsoes.csv"
 VERSAO = 2
 
 
-def acrescentar(novas: pd.DataFrame, arquivo: Path = REGISTRO) -> pd.DataFrame:
-    """Junta só o que ainda não existe no registro para (mês, modelo, versão)."""
+CHAVE = ["mes_referencia", "modelo", "versao"]
+
+
+def acrescentar(novas: pd.DataFrame, arquivo: Path = REGISTRO, chave=CHAVE) -> pd.DataFrame:
+    """Junta só as linhas cuja chave ainda não existe no registro."""
     if arquivo.exists():
         atual = pd.read_csv(arquivo)
-        chaves = set(zip(atual.mes_referencia, atual.modelo, atual.versao))
-        novas = novas[[c not in chaves for c in zip(novas.mes_referencia, novas.modelo, novas.versao)]]
+        chaves = set(atual[chave].itertuples(index=False, name=None))
+        novas = novas[[c not in chaves for c in novas[chave].itertuples(index=False, name=None)]]
         novas = pd.concat([atual, novas], ignore_index=True)
     arquivo.parent.mkdir(parents=True, exist_ok=True)
     novas.to_csv(arquivo, index=False)

@@ -23,6 +23,8 @@ cd dbt && dbt build --profiles-dir . && cd ..
 python -m modelos.backtest
 python -m modelos.diagnostico
 python -m modelos.prever
+python -m modelos.cenarios
+python -m modelos.sensibilidade
 python -m pytest
 ```
 

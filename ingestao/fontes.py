@@ -55,22 +55,26 @@ def particoes_sgs(sessao, hoje: date) -> list[Particao]:
     ]
 
 
+RECURSOS_FOCUS = {
+    "ipca_mensal": "ExpectativaMercadoMensais",
+    "ipca_12m": "ExpectativasMercadoInflacao12Meses",
+}
+
+
 def particoes_focus(sessao, hoje: date) -> list[Particao]:
-    base = (
-        "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/"
-        "ExpectativaMercadoMensais"
-    )
+    base = "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata"
     particoes = []
-    for ano in range(ANO_INICIAL, hoje.year + 1):
-        filtro = f"Indicador eq 'IPCA' and Data ge '{ano}-01-01' and Data le '{ano}-12-31'"
-        particoes.append(
-            Particao(
-                fonte="focus",
-                chave=f"ipca_mensal/{ano}",
-                url=f"{base}?$filter={quote(filtro)}&$format=json&$top=100000",
-                fechada=_fechada(ano, hoje),
+    for nome, recurso in RECURSOS_FOCUS.items():
+        for ano in range(ANO_INICIAL, hoje.year + 1):
+            filtro = f"Indicador eq 'IPCA' and Data ge '{ano}-01-01' and Data le '{ano}-12-31'"
+            particoes.append(
+                Particao(
+                    fonte="focus",
+                    chave=f"{nome}/{ano}",
+                    url=f"{base}/{recurso}?$filter={quote(filtro)}&$format=json&$top=100000",
+                    fechada=_fechada(ano, hoje),
+                )
             )
-        )
     return particoes
 
 

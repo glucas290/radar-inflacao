@@ -40,3 +40,32 @@ Tudo escolhido olhando só 2012-2019.
 - Os modelos não sabem de reajustes anunciados (energia, combustível, transporte), que o
   mercado acompanha.
 - O intervalo é largo: cerca de 0,3 a 0,4 ponto para cada lado.
+
+## Cenários de 12 meses
+
+20 mil simulações do SARIMA. Otimista, intermediário e pessimista são os percentis 10, 50 e
+90 do IPCA acumulado em 12 meses. O método foi escolhido na validação, contra o centro do
+SARIMA ou do Focus somado aos erros passados, que cobriam só de 48% a 61%.
+
+| | Validação | Teste |
+|---|---|---|
+| Real dentro da faixa (esperado 80%) | 82% | 78% |
+| Erro do cenário intermediário (p.p.) | 1,85 | 2,05 |
+| Erro do Focus 12 meses (p.p.) | 1,46 | 2,23 |
+
+- A faixa é confiável, mas larga: quase 7 pontos.
+- Em 12 meses não dá para dizer quem prevê melhor. As janelas se sobrepõem, então há
+  poucos períodos independentes, e o resultado se inverte entre validação e teste.
+- No teste, o real passou do pessimista em 18% das origens: as surpresas foram para cima.
+
+## E se o dólar ou o atacado mudarem?
+
+Efeito no IPCA de 12 meses, com intervalo de 80%:
+
+| Variação em 12 meses | Efeito (p.p.) | Intervalo |
+|---|---|---|
+| Dólar +10% | +0,25 | 0,00 a +0,53 |
+| IPA-M +10% | +1,94 | +1,33 a +2,58 |
+
+Uma regressão por fator, porque o atacado já carrega o câmbio. Os efeitos não se somam e
+não medem causa. O efeito do dólar é pequeno e incerto.
