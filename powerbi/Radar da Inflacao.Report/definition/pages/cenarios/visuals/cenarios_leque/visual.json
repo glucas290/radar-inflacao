@@ -4,10 +4,10 @@
   "position": {
     "x": 184,
     "y": 96,
-    "z": 4000,
+    "z": 5000,
     "width": 744,
     "height": 568,
-    "tabOrder": 4000
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "lineChart",
@@ -342,7 +342,7 @@
             "end": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "14D"
                 }
               }
             }

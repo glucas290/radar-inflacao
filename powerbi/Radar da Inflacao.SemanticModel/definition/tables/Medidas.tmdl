@@ -112,41 +112,37 @@ table Medidas
 	measure 'Cor do grupo' = SWITCH(SELECTEDVALUE(dim_item[nome_item]), "Alimentação e bebidas", "#E0527A", "Habitação", "#8B5CF6", "Artigos de residência", "#A78BFA", "Vestuário", "#898781", "Transportes", "#0E9FBC", "Saúde e cuidados pessoais", "#1F9E74", "Despesas pessoais", "#C98500", "Educação", "#3987E5", "Comunicação", "#D95926")
 		lineageTag: d564ecc7-27dc-5712-acbc-2fb0424a783b
 
-	measure Otimista = VAR Fim = CALCULATE(MAX(fato_indicador[mes]), REMOVEFILTERS()) VAR M = SELECTEDVALUE(dim_calendario[mes]) RETURN IF(M = Fim, [IPCA 12 meses] * 100, MAX(cenarios[otimista]))
+	measure 'Ajuste do fator' = VAR F = SELECTEDVALUE(Fator[codigo], "dolar") RETURN SELECTEDVALUE(Choque[Variação], 0) * CALCULATE(MAX(sensibilidade[efeito_por_ponto]), REMOVEFILTERS(), sensibilidade[fator] = F)
+		formatString: +0.00" p.p.";-0.00" p.p.";0.00" p.p."
+		lineageTag: ba0c362f-7bd0-53f2-b55e-7712984f92cc
+
+	measure Otimista = VAR Fim = CALCULATE(MAX(fato_indicador[mes]), REMOVEFILTERS()) VAR M = SELECTEDVALUE(dim_calendario[mes]) VAR H = MAX(cenarios[horizonte]) RETURN IF(M = Fim, [IPCA 12 meses] * 100, IF(NOT ISBLANK(H), MAX(cenarios[otimista]) + [Ajuste do fator] * H / 12))
 		formatString: 0.00"%"
 		lineageTag: b1bfc44c-e49b-5b9e-8821-d304d4e7239f
 
-	measure 'R$ 1.000 otimista' = 1000 * (1 + CALCULATE(MAX(cenarios[otimista]), REMOVEFILTERS(), cenarios[horizonte] = 12) / 100)
+	measure 'R$ 1.000 otimista' = 1000 * (1 + (CALCULATE(MAX(cenarios[otimista]), REMOVEFILTERS(), cenarios[horizonte] = 12) + [Ajuste do fator]) / 100)
 		formatString: "R$ "#,0
 		lineageTag: b6e28684-3af4-5038-9908-f01465347597
 
-	measure 'Intermediário' = VAR Fim = CALCULATE(MAX(fato_indicador[mes]), REMOVEFILTERS()) VAR M = SELECTEDVALUE(dim_calendario[mes]) RETURN IF(M = Fim, [IPCA 12 meses] * 100, MAX(cenarios[intermediario]))
+	measure 'Intermediário' = VAR Fim = CALCULATE(MAX(fato_indicador[mes]), REMOVEFILTERS()) VAR M = SELECTEDVALUE(dim_calendario[mes]) VAR H = MAX(cenarios[horizonte]) RETURN IF(M = Fim, [IPCA 12 meses] * 100, IF(NOT ISBLANK(H), MAX(cenarios[intermediario]) + [Ajuste do fator] * H / 12))
 		formatString: 0.00"%"
 		lineageTag: 24c60c8d-6b46-5781-aced-24db8899f11f
 
-	measure 'R$ 1.000 intermediário' = 1000 * (1 + CALCULATE(MAX(cenarios[intermediario]), REMOVEFILTERS(), cenarios[horizonte] = 12) / 100)
+	measure 'R$ 1.000 intermediário' = 1000 * (1 + (CALCULATE(MAX(cenarios[intermediario]), REMOVEFILTERS(), cenarios[horizonte] = 12) + [Ajuste do fator]) / 100)
 		formatString: "R$ "#,0
 		lineageTag: a4f6f092-6861-5019-8a44-c328989a4642
 
-	measure Pessimista = VAR Fim = CALCULATE(MAX(fato_indicador[mes]), REMOVEFILTERS()) VAR M = SELECTEDVALUE(dim_calendario[mes]) RETURN IF(M = Fim, [IPCA 12 meses] * 100, MAX(cenarios[pessimista]))
+	measure Pessimista = VAR Fim = CALCULATE(MAX(fato_indicador[mes]), REMOVEFILTERS()) VAR M = SELECTEDVALUE(dim_calendario[mes]) VAR H = MAX(cenarios[horizonte]) RETURN IF(M = Fim, [IPCA 12 meses] * 100, IF(NOT ISBLANK(H), MAX(cenarios[pessimista]) + [Ajuste do fator] * H / 12))
 		formatString: 0.00"%"
 		lineageTag: 46c9eb0d-39e8-5ecc-9ab2-7be8dfbf72b5
 
-	measure 'R$ 1.000 pessimista' = 1000 * (1 + CALCULATE(MAX(cenarios[pessimista]), REMOVEFILTERS(), cenarios[horizonte] = 12) / 100)
+	measure 'R$ 1.000 pessimista' = 1000 * (1 + (CALCULATE(MAX(cenarios[pessimista]), REMOVEFILTERS(), cenarios[horizonte] = 12) + [Ajuste do fator]) / 100)
 		formatString: "R$ "#,0
 		lineageTag: 94c98302-808c-57f2-a376-69f9e0292a11
 
 	measure 'Teto da meta' = IF(NOT ISBLANK([Intermediário]), 4.5)
 		formatString: 0.00"%"
 		lineageTag: 667245e6-b543-5242-8dc9-7a8a44d4c1ec
-
-	measure 'Efeito do dólar' = SELECTEDVALUE('Variação do dólar'[Variação], 0) * CALCULATE(MAX(sensibilidade[efeito_por_ponto]), sensibilidade[fator] = "dolar")
-		formatString: +0.00" p.p.";-0.00" p.p.";0.00" p.p."
-		lineageTag: 076c83f5-f8aa-596b-a8d4-def5a116e12d
-
-	measure 'Efeito do atacado' = SELECTEDVALUE('Variação do atacado'[Variação], 0) * CALCULATE(MAX(sensibilidade[efeito_por_ponto]), sensibilidade[fator] = "ipa_m")
-		formatString: +0.00" p.p.";-0.00" p.p.";0.00" p.p."
-		lineageTag: 5265cb9e-ce1b-512f-ad8d-fbb256f0142a
 
 	measure 'Sua inflação' = VAR Fim = CALCULATE(MAX(fato_indicador[mes]), REMOVEFILTERS()) VAR W1 = SELECTEDVALUE('Gasto Alimentação'[Gasto], 22) VAR A1 = CALCULATE(PRODUCTX(FILTER(fato_ipca, fato_ipca[mes] > EDATE(Fim, -12)), 1 + fato_ipca[variacao] / 100) - 1, REMOVEFILTERS(dim_item), fato_ipca[codigo_item] = "1") VAR W2 = SELECTEDVALUE('Gasto Habitação'[Gasto], 15) VAR A2 = CALCULATE(PRODUCTX(FILTER(fato_ipca, fato_ipca[mes] > EDATE(Fim, -12)), 1 + fato_ipca[variacao] / 100) - 1, REMOVEFILTERS(dim_item), fato_ipca[codigo_item] = "2") VAR W3 = SELECTEDVALUE('Gasto Artigos de casa'[Gasto], 4) VAR A3 = CALCULATE(PRODUCTX(FILTER(fato_ipca, fato_ipca[mes] > EDATE(Fim, -12)), 1 + fato_ipca[variacao] / 100) - 1, REMOVEFILTERS(dim_item), fato_ipca[codigo_item] = "3") VAR W4 = SELECTEDVALUE('Gasto Vestuário'[Gasto], 5) VAR A4 = CALCULATE(PRODUCTX(FILTER(fato_ipca, fato_ipca[mes] > EDATE(Fim, -12)), 1 + fato_ipca[variacao] / 100) - 1, REMOVEFILTERS(dim_item), fato_ipca[codigo_item] = "4") VAR W5 = SELECTEDVALUE('Gasto Transportes'[Gasto], 20) VAR A5 = CALCULATE(PRODUCTX(FILTER(fato_ipca, fato_ipca[mes] > EDATE(Fim, -12)), 1 + fato_ipca[variacao] / 100) - 1, REMOVEFILTERS(dim_item), fato_ipca[codigo_item] = "5") VAR W6 = SELECTEDVALUE('Gasto Saúde'[Gasto], 14) VAR A6 = CALCULATE(PRODUCTX(FILTER(fato_ipca, fato_ipca[mes] > EDATE(Fim, -12)), 1 + fato_ipca[variacao] / 100) - 1, REMOVEFILTERS(dim_item), fato_ipca[codigo_item] = "6") VAR W7 = SELECTEDVALUE('Gasto Despesas pessoais'[Gasto], 10) VAR A7 = CALCULATE(PRODUCTX(FILTER(fato_ipca, fato_ipca[mes] > EDATE(Fim, -12)), 1 + fato_ipca[variacao] / 100) - 1, REMOVEFILTERS(dim_item), fato_ipca[codigo_item] = "7") VAR W8 = SELECTEDVALUE('Gasto Educação'[Gasto], 6) VAR A8 = CALCULATE(PRODUCTX(FILTER(fato_ipca, fato_ipca[mes] > EDATE(Fim, -12)), 1 + fato_ipca[variacao] / 100) - 1, REMOVEFILTERS(dim_item), fato_ipca[codigo_item] = "8") VAR W9 = SELECTEDVALUE('Gasto Comunicação'[Gasto], 4) VAR A9 = CALCULATE(PRODUCTX(FILTER(fato_ipca, fato_ipca[mes] > EDATE(Fim, -12)), 1 + fato_ipca[variacao] / 100) - 1, REMOVEFILTERS(dim_item), fato_ipca[codigo_item] = "9") RETURN DIVIDE(W1 * A1 + W2 * A2 + W3 * A3 + W4 * A4 + W5 * A5 + W6 * A6 + W7 * A7 + W8 * A8 + W9 * A9, W1 + W2 + W3 + W4 + W5 + W6 + W7 + W8 + W9)
 		formatString: 0.00%
@@ -174,6 +170,83 @@ table Medidas
 
 	measure 'Erro médio' = VAR Fim = CALCULATE(MAX(fato_indicador[mes]), REMOVEFILTERS()) VAR N = SELECTEDVALUE(Periodo[Meses], 12) VAR Ini = IF(N = 999, DATE(2020, 1, 1), EDATE(Fim, 1 - N)) VAR Cod = SELECTEDVALUE(Modelos[codigo], "combinacao") VAR J = FILTER(ALL(backtest), backtest[modelo] = Cod && backtest[mes_referencia] >= Ini && backtest[mes_referencia] <= Fim && NOT ISBLANK(backtest[real])) RETURN FORMAT(AVERAGEX(J, ABS(backtest[valor] - backtest[real])), "0.00") & " x " & FORMAT(AVERAGEX(J, ABS(backtest[focus] - backtest[real])), "0.00")
 		lineageTag: 6c398a7f-d47f-5d9c-8a55-476cc1922954
+
+	measure 'Seu palpite' = SELECTEDVALUE(Palpite[Palpite], 0.5)
+		formatString: 0.00"%"
+		lineageTag: 53b71736-192d-5b69-ac7c-4513b57e6b51
+
+	measure 'Chance acima do palpite' = VAR G = [Seu palpite] VAR P = [Modelo próximo mês] VAR R = FILTER(ALL(backtest), backtest[modelo] = "combinacao" && NOT ISBLANK(backtest[real])) RETURN DIVIDE(COUNTROWS(FILTER(R, P + backtest[real] - backtest[valor] > G)) + 0, COUNTROWS(R))
+		formatString: 0%
+		lineageTag: ec736fd9-9d3a-58c6-84dd-e3f177d79e0d
+
+	measure 'Chance por valor' = VAR G = SELECTEDVALUE(Faixa[Valor]) VAR P = [Modelo próximo mês] VAR R = FILTER(ALL(backtest), backtest[modelo] = "combinacao" && NOT ISBLANK(backtest[real])) RETURN DIVIDE(COUNTROWS(FILTER(R, P + backtest[real] - backtest[valor] > G)) + 0, COUNTROWS(R))
+		formatString: 0%
+		lineageTag: c681ef81-b9f9-5063-8974-899b1863ccf5
+
+	measure 'Cor da faixa' = IF(ROUND(SELECTEDVALUE(Faixa[Valor]) - [Seu palpite], 2) = 0, "#0E9FBC", "#4C3A8C")
+		lineageTag: 43465fe2-ccc3-5a9e-a179-4b80dbc39e00
+
+	measure 'Veredito do palpite' = VAR G = [Seu palpite] VAR M = [Modelo próximo mês] VAR F = [Focus próximo mês] VAR Mes = FORMAT(CALCULATE(MAX(placar[mes_referencia]), REMOVEFILTERS()), "mmmm") VAR A = SWITCH(TRUE(), ABS(G - M) <= 0.05, "perto do modelo", G > M, "acima do modelo", "abaixo do modelo") VAR B = SWITCH(TRUE(), ABS(G - F) <= 0.05, "perto do mercado", G > F, "acima do mercado", "abaixo do mercado") RETURN "Para " & Mes & ", você está " & A & " e " & B & "."
+		lineageTag: f48a71a4-eb10-5aef-b2e4-ed96fc6f4596
+
+	measure 'Veredito curto' = VAR G = [Seu palpite] VAR M = [Modelo próximo mês] VAR F = [Focus próximo mês] VAR A = SWITCH(TRUE(), ABS(G - M) <= 0.05, "Perto do modelo", G > M, "Acima do modelo", "Abaixo do modelo") VAR B = SWITCH(TRUE(), ABS(G - F) <= 0.05, "perto do mercado", G > F, "acima do mercado", "abaixo do mercado") RETURN A & ", " & B
+		lineageTag: 92b3a596-eae6-500e-a27d-5247b9a64fd8
+
+	measure 'Gasto informado' = SELECTEDVALUE('Gasto mensal'[Reais], 3000)
+		formatString: "R$ "#,0
+		lineageTag: 79c87e64-e309-5a00-91fa-73f04b2f0980
+
+	measure 'Reajuste informado' = SELECTEDVALUE(Reajuste[Percentual], 5) / 100
+		formatString: 0.0%
+		lineageTag: 78dd5a7f-317c-5c30-a614-9d8e21f70463
+
+	measure 'Poder de compra' = DIVIDE(1 + [Reajuste informado], 1 + [IPCA 12 meses]) - 1
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 506ea274-4bbf-5473-997b-8005570a6918
+
+	measure 'Cor do poder de compra' = IF([Poder de compra] >= 0, "#1F9E74", "#E0527A")
+		lineageTag: f9df9364-c31f-5745-940f-4f00268e0db9
+
+	measure 'Veredito do salário' = IF([Poder de compra] >= 0, "Seu salário ganhou da inflação", "Seu salário perdeu para a inflação")
+		lineageTag: 54555e60-01e5-53fb-a405-b2ac7212906e
+
+	measure 'Sobra ou falta' = VAR D = [Gasto informado] * [Poder de compra] RETURN IF(D >= 0, "Sobram R$ ", "Faltam R$ ") & FORMAT(ABS(D), "#,0") & " por mês em relação a um ano atrás"
+		lineageTag: a86a7e0b-2d3f-5a68-ad88-f7bc05092aef
+
+	measure 'Gasto em um ano otimista' = [Gasto informado] * (1 + CALCULATE(MAX(cenarios[otimista]), REMOVEFILTERS(), cenarios[horizonte] = 12) / 100)
+		formatString: "R$ "#,0
+		lineageTag: 6a8a664f-8efc-56ae-a491-ba23a774713c
+
+	measure 'A mais no ano otimista' = "+ R$ " & FORMAT(([Gasto em um ano otimista] - [Gasto informado]) * 12, "#,0") & " no ano"
+		lineageTag: 1a87aa64-e1a4-5e04-bfcc-d9f29b92c45b
+
+	measure 'Gasto em um ano intermediário' = [Gasto informado] * (1 + CALCULATE(MAX(cenarios[intermediario]), REMOVEFILTERS(), cenarios[horizonte] = 12) / 100)
+		formatString: "R$ "#,0
+		lineageTag: 99d6a1d0-3ee8-51ab-8639-1469a248f4f0
+
+	measure 'A mais no ano intermediário' = "+ R$ " & FORMAT(([Gasto em um ano intermediário] - [Gasto informado]) * 12, "#,0") & " no ano"
+		lineageTag: 77e44155-518a-56ca-a95b-44c03f999ae1
+
+	measure 'Gasto em um ano pessimista' = [Gasto informado] * (1 + CALCULATE(MAX(cenarios[pessimista]), REMOVEFILTERS(), cenarios[horizonte] = 12) / 100)
+		formatString: "R$ "#,0
+		lineageTag: 54e426dd-80cb-506e-9e4b-c364943dce1f
+
+	measure 'A mais no ano pessimista' = "+ R$ " & FORMAT(([Gasto em um ano pessimista] - [Gasto informado]) * 12, "#,0") & " no ano"
+		lineageTag: 493afa3d-ac83-5820-99f2-32f398d711d9
+
+	measure 'Carrinho acumulado' = VAR Fim = CALCULATE(MAX(fato_indicador[mes]), REMOVEFILTERS()) VAR N = SELECTEDVALUE(Prazo[Meses], 60) VAR Ini = IF(N = 999, DATE(2012, 1, 1), EDATE(Fim, 1 - N)) VAR Itens = CALCULATETABLE(VALUES(dim_item[nome_item]), KEEPFILTERS(dim_item[nivel] = "subitem"), KEEPFILTERS(dim_item[ativo] = 1)) VAR T = ADDCOLUMNS(Itens, "alta", CALCULATE(PRODUCTX(VALUES(fato_ipca[mes]), 1 + CALCULATE(AVERAGE(fato_ipca[variacao])) / 100) - 1, dim_item[nivel] = "subitem", REMOVEFILTERS(dim_calendario), fato_ipca[mes] >= Ini, fato_ipca[mes] <= Fim), "peso", CALCULATE(AVERAGE(fato_ipca[peso]), dim_item[nivel] = "subitem", REMOVEFILTERS(dim_calendario), fato_ipca[mes] = Fim)) RETURN DIVIDE(SUMX(T, [alta] * [peso]), SUMX(T, [peso]))
+		formatString: 0.0%
+		lineageTag: 1387ab81-2396-52e9-ba2a-08389bc55a66
+
+	measure 'R$ 100 do carrinho' = 100 * (1 + [Carrinho acumulado])
+		formatString: "R$ "#,0
+		lineageTag: 63cf4ee8-7216-5c1d-bebd-1a8e067ebac1
+
+	measure 'Itens no carrinho' = COUNTROWS(CALCULATETABLE(VALUES(dim_item[nome_item]), KEEPFILTERS(dim_item[nivel] = "subitem"), KEEPFILTERS(dim_item[ativo] = 1))) & " itens marcados"
+		lineageTag: cb8fee97-bc55-5c5a-b482-7bed5358eb91
+
+	measure 'Cor do item' = IF([Produto acumulado] > [IPCA acumulado], "#E0527A", "#1F9E74")
+		lineageTag: ae9acd60-ea86-5b2f-939d-49d00c15c7bf
 
 	column Coluna
 		isHidden

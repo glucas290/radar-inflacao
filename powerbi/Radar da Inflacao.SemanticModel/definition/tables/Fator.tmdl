@@ -1,0 +1,25 @@
+table Fator
+	lineageTag: 0c4af0b7-4a7a-5620-8218-51b6a080f2c4
+
+	column codigo
+		dataType: string
+		lineageTag: 17bb2d1c-ecad-5143-b622-d853dda22a03
+		summarizeBy: none
+		sourceColumn: [codigo]
+
+	column Fator
+		dataType: string
+		lineageTag: c616d3d4-a78b-56bc-b547-fbfdce51c8d4
+		summarizeBy: none
+		sourceColumn: [Fator]
+		sortByColumn: ordem
+
+	column ordem
+		dataType: int64
+		lineageTag: 79d80d89-098b-5c0b-b8a2-95492c6a04ec
+		summarizeBy: none
+		sourceColumn: [ordem]
+
+	partition Fator = calculated
+		mode: import
+		source = DATATABLE("codigo", STRING, "Fator", STRING, "ordem", INTEGER, {{"dolar", "Dólar", 1}, {"ipa_m", "Atacado", 2}})

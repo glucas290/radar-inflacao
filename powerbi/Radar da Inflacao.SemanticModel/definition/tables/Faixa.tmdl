@@ -1,0 +1,13 @@
+table Faixa
+	lineageTag: 3af5ed19-b054-5a22-b797-84a47b833ff7
+
+	column Valor
+		dataType: double
+		lineageTag: 43d7a5da-cb54-58a0-a9ac-bb1521aeca90
+		summarizeBy: none
+		sourceColumn: [Valor]
+		formatString: 0.0"%"
+
+	partition Faixa = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(-2, 14, 1), "Valor", DIVIDE([Value], 10))

@@ -1,0 +1,13 @@
+table Palpite
+	lineageTag: 8850e2a9-e84b-5513-9d12-5920f180f906
+
+	column Palpite
+		dataType: double
+		lineageTag: fe9613c0-00b5-5946-9f10-5d98e13d5896
+		summarizeBy: none
+		sourceColumn: [Palpite]
+		formatString: 0.0"%"
+
+	partition Palpite = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(-2, 14, 1), "Palpite", DIVIDE([Value], 10))

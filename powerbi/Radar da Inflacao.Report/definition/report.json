@@ -42,8 +42,23 @@
           "type": "Image"
         },
         {
+          "name": "botao_celular.svg",
+          "path": "botao_celular.svg",
+          "type": "Image"
+        },
+        {
+          "name": "botao_celular_simular.svg",
+          "path": "botao_celular_simular.svg",
+          "type": "Image"
+        },
+        {
           "name": "faixa.svg",
           "path": "faixa.svg",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_carrinho.svg",
+          "path": "fundo_carrinho.svg",
           "type": "Image"
         },
         {
@@ -52,13 +67,28 @@
           "type": "Image"
         },
         {
+          "name": "fundo_celular_simular.svg",
+          "path": "fundo_celular_simular.svg",
+          "type": "Image"
+        },
+        {
           "name": "fundo_cenarios.svg",
           "path": "fundo_cenarios.svg",
           "type": "Image"
         },
         {
+          "name": "fundo_dinheiro.svg",
+          "path": "fundo_dinheiro.svg",
+          "type": "Image"
+        },
+        {
           "name": "fundo_filme.svg",
           "path": "fundo_filme.svg",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_palpite.svg",
+          "path": "fundo_palpite.svg",
           "type": "Image"
         },
         {
@@ -96,5 +126,27 @@
   ],
   "settings": {
     "useEnhancedTooltips": false
+  },
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "visible": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
   }
 }

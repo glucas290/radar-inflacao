@@ -4,12 +4,16 @@
     "resumo",
     "viloes",
     "quanto",
+    "carrinho",
     "filme",
     "cenarios",
+    "palpite",
+    "dinheiro",
     "sua",
     "placar",
     "dica",
-    "celular"
+    "celular",
+    "celular_simular"
   ],
   "activePageName": "resumo"
 }

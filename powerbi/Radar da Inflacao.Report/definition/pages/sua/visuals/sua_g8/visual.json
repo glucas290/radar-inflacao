@@ -4,10 +4,10 @@
   "position": {
     "x": 912,
     "y": 474,
-    "z": 13000,
+    "z": 14000,
     "width": 320,
     "height": 80,
-    "tabOrder": 13000
+    "tabOrder": 14000
   },
   "visual": {
     "visualType": "slicer",
@@ -121,6 +121,13 @@
                       "Value": "'#8B5CF6'"
                     }
                   }
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

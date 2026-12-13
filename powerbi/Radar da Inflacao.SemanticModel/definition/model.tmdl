@@ -22,8 +22,12 @@ ref table dim_grupo
 ref table Periodo
 ref table Prazo
 ref table Modelos
-ref table 'Variação do dólar'
-ref table 'Variação do atacado'
+ref table Palpite
+ref table Faixa
+ref table 'Gasto mensal'
+ref table Reajuste
+ref table Fator
+ref table Choque
 ref table 'Gasto Alimentação'
 ref table 'Gasto Habitação'
 ref table 'Gasto Artigos de casa'

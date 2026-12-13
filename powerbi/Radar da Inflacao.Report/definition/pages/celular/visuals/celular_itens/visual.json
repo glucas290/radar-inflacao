@@ -4,10 +4,10 @@
   "position": {
     "x": 20,
     "y": 976,
-    "z": 13000,
+    "z": 15000,
     "width": 350,
     "height": 380,
-    "tabOrder": 13000
+    "tabOrder": 15000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -132,7 +132,7 @@
             "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "40D"
+                  "Value": "48D"
                 }
               }
             }

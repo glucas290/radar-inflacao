@@ -14,6 +14,82 @@
   "background": "#0D0F1C",
   "foreground": "#EEF0FF",
   "tableAccent": "#8B5CF6",
+  "visualStyles": {
+    "page": {
+      "*": {
+        "outspacePane": [
+          {
+            "backgroundColor": {
+              "solid": {
+                "color": "#0D0F1C"
+              }
+            },
+            "foregroundColor": {
+              "solid": {
+                "color": "#EEF0FF"
+              }
+            },
+            "border": true,
+            "borderColor": {
+              "solid": {
+                "color": "#232640"
+              }
+            }
+          }
+        ],
+        "filterCard": [
+          {
+            "$id": "Applied",
+            "backgroundColor": {
+              "solid": {
+                "color": "#05060D"
+              }
+            },
+            "foregroundColor": {
+              "solid": {
+                "color": "#EEF0FF"
+              }
+            },
+            "inputBoxColor": {
+              "solid": {
+                "color": "#0D0F1C"
+              }
+            },
+            "borderColor": {
+              "solid": {
+                "color": "#232640"
+              }
+            },
+            "border": true
+          },
+          {
+            "$id": "Available",
+            "backgroundColor": {
+              "solid": {
+                "color": "#05060D"
+              }
+            },
+            "foregroundColor": {
+              "solid": {
+                "color": "#EEF0FF"
+              }
+            },
+            "inputBoxColor": {
+              "solid": {
+                "color": "#0D0F1C"
+              }
+            },
+            "borderColor": {
+              "solid": {
+                "color": "#232640"
+              }
+            },
+            "border": true
+          }
+        ]
+      }
+    }
+  },
   "textClasses": {
     "label": {
       "color": "#A3A9C2",

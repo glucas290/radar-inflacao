@@ -1,0 +1,13 @@
+table Choque
+	lineageTag: 4c378951-1d66-5df8-8813-fcf6fcd00440
+
+	column 'Variação'
+		dataType: int64
+		lineageTag: 2053fa70-10f6-5991-9feb-14f6b1dd0af2
+		summarizeBy: none
+		sourceColumn: [Variação]
+		formatString: +0"%";-0"%";0"%"
+
+	partition Choque = calculated
+		mode: import
+		source = DATATABLE("Variação", INTEGER, {{-10}, {0}, {10}, {20}})

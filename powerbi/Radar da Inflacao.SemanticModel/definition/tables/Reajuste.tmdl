@@ -1,0 +1,13 @@
+table Reajuste
+	lineageTag: c72d6966-13b7-5ddc-9f94-975b598e3d15
+
+	column Percentual
+		dataType: double
+		lineageTag: e9cd6409-e3b6-5ded-ab29-9203dc36f2cf
+		summarizeBy: none
+		sourceColumn: [Percentual]
+		formatString: 0.0
+
+	partition Reajuste = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(0, 2000, 1), "Percentual", DIVIDE([Value], 10))
