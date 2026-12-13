@@ -17,3 +17,6 @@ mlruns/
 .env
 .vscode/
 
+
+# identificador local do dbt
+dbt/.user.yml

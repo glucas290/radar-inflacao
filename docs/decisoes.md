@@ -42,3 +42,13 @@ comparação mais difícil. No backtest, cada previsão é comparada ao Focus da
 
 Previsão publicada não é reescrita. Quando o modelo muda, a nova previsão entra com outra
 versão e a antiga continua no arquivo.
+
+## Saída em CSV no próprio repositório
+
+O Power BI lê os arquivos direto do GitHub, sem servidor, banco na nuvem ou gateway. São
+menos de 3 MB e o histórico do Git mostra quando cada previsão entrou. A alternativa,
+publicar em um banco na nuvem, traria conta, custo e credencial para um dado público.
+
+## Agendamento no GitHub Actions
+
+Gratuito em repositório público. Airflow exigiria um servidor para rodar uma vez por dia.

@@ -44,8 +44,9 @@ Tudo escolhido olhando só 2012-2019.
 ## Cenários de 12 meses
 
 20 mil simulações do SARIMA. Otimista, intermediário e pessimista são os percentis 10, 50 e
-90 do IPCA acumulado em 12 meses. O método foi escolhido na validação, contra o centro do
-SARIMA ou do Focus somado aos erros passados, que cobriam só de 48% a 61%.
+90 do IPCA acumulado em 12 meses. O método foi escolhido na validação: a alternativa, somar
+os erros passados ao centro do SARIMA ou do Focus, cobria só de 48% a 61%. O backtest usa
+2 mil simulações por data.
 
 | | Validação | Teste |
 |---|---|---|

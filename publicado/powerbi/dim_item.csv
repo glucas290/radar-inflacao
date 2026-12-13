@@ -1,0 +1,523 @@
+codigo_item,nome_item,nivel,codigo_grupo
+0,Índice geral,geral,
+1,Alimentação e bebidas,grupo,1
+11,Alimentação no domicílio,subgrupo,1
+1101,"Cereais, leguminosas e oleaginosas",item,1
+1101002,Arroz,subitem,1
+1101051,Feijão - mulatinho,subitem,1
+1101052,Feijão - preto,subitem,1
+1101053,Feijão - macáçar (fradinho),subitem,1
+1101073,Feijão - carioca (rajado),subitem,1
+1101075,Feijão - branco,subitem,1
+1101079,Milho (em grão),subitem,1
+1102,"Farinhas, féculas e massas",item,1
+1102001,Farinha de arroz,subitem,1
+1102006,Macarrão,subitem,1
+1102008,Fubá de milho,subitem,1
+1102009,Amido de milho,subitem,1
+1102010,Flocos de milho,subitem,1
+1102012,Farinha de trigo,subitem,1
+1102013,Farinha vitaminada,subitem,1
+1102023,Farinha de mandioca,subitem,1
+1102029,Massa semipreparada,subitem,1
+1102061,Macarrão instantâneo,subitem,1
+1103,"Tubérculos, raízes e legumes",item,1
+1103002,Batata-doce,subitem,1
+1103003,Batata-inglesa,subitem,1
+1103004,Inhame,subitem,1
+1103005,Mandioca (aipim),subitem,1
+1103017,Abóbora,subitem,1
+1103020,Abobrinha,subitem,1
+1103025,Pepino,subitem,1
+1103026,Pimentão,subitem,1
+1103027,Quiabo,subitem,1
+1103028,Tomate,subitem,1
+1103043,Cebola,subitem,1
+1103044,Cenoura,subitem,1
+1103046,Mandioquinha (batata-baroa),subitem,1
+1104,Açúcares e derivados,item,1
+1104003,Açúcar refinado,subitem,1
+1104004,Açúcar cristal,subitem,1
+1104018,Balas,subitem,1
+1104023,Chocolate em barra e bombom,subitem,1
+1104032,Sorvete,subitem,1
+1104052,Chocolate e achocolatado em pó,subitem,1
+1104060,Doce de frutas em pasta,subitem,1
+1104067,Açúcar demerara,subitem,1
+1105,Hortaliças e verduras,item,1
+1105001,Alface,subitem,1
+1105004,Coentro,subitem,1
+1105005,Couve,subitem,1
+1105006,Couve-flor,subitem,1
+1105010,Repolho,subitem,1
+1105012,Cheiro-verde,subitem,1
+1105013,Agrião,subitem,1
+1105019,Brócolis,subitem,1
+1106,Frutas,item,1
+1106001,Banana-da-terra,subitem,1
+1106003,Abacaxi,subitem,1
+1106004,Abacate,subitem,1
+1106005,Banana - d'água,subitem,1
+1106006,Banana - maçã,subitem,1
+1106008,Banana - prata,subitem,1
+1106011,Laranja - baía,subitem,1
+1106012,Laranja - lima,subitem,1
+1106015,Limão,subitem,1
+1106017,Maçã,subitem,1
+1106018,Mamão,subitem,1
+1106019,Manga,subitem,1
+1106020,Maracujá,subitem,1
+1106021,Melancia,subitem,1
+1106022,Melão,subitem,1
+1106023,Pera,subitem,1
+1106027,Tangerina,subitem,1
+1106028,Uva,subitem,1
+1106039,Laranja - pera,subitem,1
+1106051,Morango,subitem,1
+1106084,Goiaba,subitem,1
+1107,Carnes,item,1
+1107009,Fígado,subitem,1
+1107018,Carne de porco,subitem,1
+1107031,Carne de carneiro,subitem,1
+1107081,Cupim,subitem,1
+1107084,Contrafilé,subitem,1
+1107085,Filé-mignon,subitem,1
+1107087,Chã de dentro,subitem,1
+1107088,Alcatra,subitem,1
+1107089,Patinho,subitem,1
+1107090,Lagarto redondo,subitem,1
+1107091,Lagarto comum,subitem,1
+1107093,Músculo,subitem,1
+1107094,Pá,subitem,1
+1107095,Acém,subitem,1
+1107096,Peito,subitem,1
+1107097,Capa de filé,subitem,1
+1107099,Costela,subitem,1
+1107208,Picanha,subitem,1
+1108,Pescados,item,1
+1108002,Peixe - anchova,subitem,1
+1108003,Peixe - badejo,subitem,1
+1108004,Peixe - corvina,subitem,1
+1108005,Peixe - cavalinha,subitem,1
+1108006,Peixe,subitem,1
+1108009,Peixe - pescadinha,subitem,1
+1108011,Peixe - tainha,subitem,1
+1108012,Peixe - sardinha,subitem,1
+1108013,Camarão,subitem,1
+1108015,Peixe - vermelho,subitem,1
+1108019,Peixe - cavala,subitem,1
+1108024,Peixe - pacu,subitem,1
+1108028,Peixe - dourado,subitem,1
+1108029,Peixe - cação,subitem,1
+1108031,Peixe - merluza,subitem,1
+1108032,Peixe - serra,subitem,1
+1108038,Peixe - pescada,subitem,1
+1108045,Caranguejo,subitem,1
+1108049,Peixe - castanha,subitem,1
+1108052,Peixe - palombeta,subitem,1
+1108054,Peixe - piau,subitem,1
+1108057,Peixe - surubim,subitem,1
+1108067,Sururu,subitem,1
+1108072,Peixe - curimatã,subitem,1
+1108075,Peixe - salmão,subitem,1
+1108080,Peixe - tilápia,subitem,1
+1108083,Peixe - tucunaré,subitem,1
+1108087,Peixe - tambaqui,subitem,1
+1108088,Peixe - dourada,subitem,1
+1108092,Peixe - filhote,subitem,1
+1108096,Peixe - peroá,subitem,1
+1108112,Peixe - pintado,subitem,1
+1108125,Peixe - aruanã,subitem,1
+1108170,Peixe - mandi,subitem,1
+1109,Carnes e peixes industrializados,item,1
+1109002,Presunto,subitem,1
+1109007,Salsicha,subitem,1
+1109008,Linguiça,subitem,1
+1109010,Mortadela,subitem,1
+1109012,Salame,subitem,1
+1109023,Bacalhau,subitem,1
+1109056,Carne-seca e de sol,subitem,1
+1109058,Carne de porco salgada e defumada,subitem,1
+1109088,Hambúrger,subitem,1
+1110,Aves e ovos,item,1
+1110009,Frango inteiro,subitem,1
+1110010,Frango em pedaços,subitem,1
+1110044,Ovo de galinha,subitem,1
+1111,Leites e derivados,item,1
+1111004,Leite longa vida,subitem,1
+1111008,Leite condensado,subitem,1
+1111009,Leite em pó,subitem,1
+1111011,Queijo,subitem,1
+1111012,Creme de leite,subitem,1
+1111019,Iogurte e bebidas lácteas,subitem,1
+1111021,Requeijão,subitem,1
+1111031,Manteiga,subitem,1
+1111038,Leite fermentado,subitem,1
+1112,Panificados,item,1
+1112003,Biscoito,subitem,1
+1112015,Pão francês,subitem,1
+1112017,Pão doce,subitem,1
+1112018,Pão de forma,subitem,1
+1112019,Bolo,subitem,1
+1112025,Pão de queijo,subitem,1
+1113,Óleos e gorduras,item,1
+1113013,Óleo de soja,subitem,1
+1113014,Azeite de oliva,subitem,1
+1113040,Margarina,subitem,1
+1114,Bebidas e infusões,item,1
+1114001,Suco de frutas,subitem,1
+1114003,Polpa de fruta (congelada),subitem,1
+1114004,Açaí (emulsão),subitem,1
+1114022,Café moído,subitem,1
+1114023,Café solúvel,subitem,1
+1114029,Chá,subitem,1
+1114083,Refrigerante e água mineral,subitem,1
+1114084,Cerveja,subitem,1
+1114085,Outras bebidas alcoólicas,subitem,1
+1114087,Vinho,subitem,1
+1114090,Suco em pó,subitem,1
+1114091,Chá mate (erva mate),subitem,1
+1115,Enlatados e conservas,item,1
+1115004,Coco ralado,subitem,1
+1115006,Ervilha em conserva,subitem,1
+1115013,Alimento infantil,subitem,1
+1115016,Palmito em conserva,subitem,1
+1115017,Pepino em conserva,subitem,1
+1115039,Sardinha em conserva,subitem,1
+1115050,Salsicha em conserva,subitem,1
+1115051,Carne em conserva,subitem,1
+1115053,Patê,subitem,1
+1115056,Sopa desidratada,subitem,1
+1115057,Azeitona,subitem,1
+1115058,Milho-verde em conserva,subitem,1
+1115075,Atum em conserva,subitem,1
+1116,Sal e condimentos,item,1
+1116001,Leite de coco,subitem,1
+1116005,Atomatado,subitem,1
+1116010,Alho,subitem,1
+1116013,Sal,subitem,1
+1116022,Colorau,subitem,1
+1116023,Caldo de tucupi,subitem,1
+1116026,Fermento,subitem,1
+1116033,Maionese,subitem,1
+1116041,Vinagre,subitem,1
+1116048,Caldo concentrado,subitem,1
+1116071,Tempero misto,subitem,1
+12,Alimentação fora do domicílio,subgrupo,1
+1201,Alimentação fora do domicílio,item,1
+1201001,Refeição,subitem,1
+1201003,Lanche,subitem,1
+1201005,Café da manhã,subitem,1
+1201007,Refrigerante e água mineral,subitem,1
+1201009,Cafezinho,subitem,1
+1201048,Cerveja,subitem,1
+1201051,Outras bebidas alcoólicas,subitem,1
+1201052,Vinho,subitem,1
+1201061,Doces,subitem,1
+1201088,Sorvete,subitem,1
+2,Habitação,grupo,2
+21,Encargos e manutenção,subgrupo,2
+2101,Aluguel e taxas,item,2
+2101001,Aluguel residencial,subitem,2
+2101002,Condomínio,subitem,2
+2101004,Taxa de água e esgoto,subitem,2
+2101012,Mudança,subitem,2
+2103,Reparos,item,2
+2103005,Ferragens,subitem,2
+2103008,Material de eletricidade,subitem,2
+2103009,Material de pintura,subitem,2
+2103012,Vidro,subitem,2
+2103014,Tinta,subitem,2
+2103032,Revestimento de piso e parede,subitem,2
+2103038,Madeira e taco,subitem,2
+2103039,Cimento,subitem,2
+2103040,Tijolo,subitem,2
+2103041,Material hidráulico,subitem,2
+2103042,Mão de obra,subitem,2
+2103048,Areia,subitem,2
+2103049,Pedras,subitem,2
+2103055,Telha,subitem,2
+2104,Artigos de limpeza,item,2
+2104003,Saco para lixo,subitem,2
+2104005,Água sanitária,subitem,2
+2104008,Detergente,subitem,2
+2104009,Sabão em pó,subitem,2
+2104012,Desinfetante,subitem,2
+2104013,Inseticida,subitem,2
+2104015,Sabão em barra,subitem,2
+2104016,Esponja de limpeza,subitem,2
+2104019,Sabão líquido,subitem,2
+2104020,Limpador multiuso,subitem,2
+2104032,Amaciante,subitem,2
+2104041,Papel toalha,subitem,2
+2104085,Amaciante e alvejante,subitem,2
+22,Combustíveis e energia,subgrupo,2
+2201,Combustíveis (domésticos),item,2
+2201003,Carvão vegetal,subitem,2
+2201004,Gás de botijão,subitem,2
+2201005,Gás encanado,subitem,2
+2202,Energia elétrica residencial,item,2
+2202003,Energia elétrica residencial,subitem,2
+3,Artigos de residência,grupo,3
+31,Móveis e utensílios,subgrupo,3
+3101,Mobiliário,item,3
+3101002,Móvel para sala,subitem,3
+3101003,Móvel para quarto,subitem,3
+3101015,Móvel para copa e cozinha,subitem,3
+3101016,Móvel infantil,subitem,3
+3101017,Colchão,subitem,3
+3102,Utensílios e enfeites,item,3
+3102001,Artigos de iluminação,subitem,3
+3102005,Tapete,subitem,3
+3102006,Cortina,subitem,3
+3102007,Utensílios de metal,subitem,3
+3102009,Utensílios de vidro e louça,subitem,3
+3102010,Utensílios de plástico,subitem,3
+3102035,Flores naturais,subitem,3
+3102040,Utensílios diversos,subitem,3
+3102337,Utensílios para bebê,subitem,3
+3103,"Cama, mesa e banho",item,3
+3103001,Roupa de cama,subitem,3
+3103003,Roupa de banho,subitem,3
+32,Aparelhos eletroeletrônicos,subgrupo,3
+3201,Eletrodomésticos e equipamentos,item,3
+3201001,Refrigerador,subitem,3
+3201002,Ar-condicionado,subitem,3
+3201006,Máquina de lavar roupa,subitem,3
+3201012,Liquidificador,subitem,3
+3201013,Ventilador,subitem,3
+3201021,Fogão,subitem,3
+3201050,Chuveiro elétrico,subitem,3
+3201065,Forno de micro-ondas,subitem,3
+3202,"Tv, som e informática",item,3
+3202001,Televisor,subitem,3
+3202003,Aparelho de som,subitem,3
+3202005,Aparelho de DVD,subitem,3
+3202008,Videogame (console),subitem,3
+3202013,Antena,subitem,3
+3202028,Computador pessoal,subitem,3
+33,Consertos e manutenção,subgrupo,3
+3301,Consertos e manutenção,item,3
+3301002,Conserto de refrigerador,subitem,3
+3301006,Conserto de televisor,subitem,3
+3301009,Conserto de aparelho de som,subitem,3
+3301015,Conserto de máquina de lavar roupa,subitem,3
+3301022,Reforma de estofado,subitem,3
+3301044,Manutenção de microcomputador,subitem,3
+3301088,Conserto de aparelho celular,subitem,3
+3301130,Conserto de bicicleta,subitem,3
+4,Vestuário,grupo,4
+41,Roupas,subgrupo,4
+4101,Roupa masculina,item,4
+4101002,Calça comprida masculina,subitem,4
+4101004,Terno,subitem,4
+4101005,Agasalho masculino,subitem,4
+4101006,Bermuda/short masculino,subitem,4
+4101008,Cueca,subitem,4
+4101009,Camisa/camiseta masculina,subitem,4
+4102,Roupa feminina,item,4
+4102002,Calça comprida feminina,subitem,4
+4102003,Agasalho feminino,subitem,4
+4102004,Saia,subitem,4
+4102005,Vestido,subitem,4
+4102008,Blusa,subitem,4
+4102010,Lingerie,subitem,4
+4102013,Bermuda/short feminino,subitem,4
+4103,Roupa infantil,item,4
+4103001,Uniforme escolar,subitem,4
+4103002,Calça comprida infantil,subitem,4
+4103005,Agasalho infantil,subitem,4
+4103007,Vestido infantil,subitem,4
+4103008,Bermuda/short infantil,subitem,4
+4103011,Camisa/camiseta infantil,subitem,4
+4103031,Conjunto infantil,subitem,4
+42,Calçados e acessórios,subgrupo,4
+4201,Calçados e acessórios,item,4
+4201002,Sapato masculino,subitem,4
+4201003,Sapato feminino,subitem,4
+4201004,Sapato infantil,subitem,4
+4201006,Sandália / chinelo masculino,subitem,4
+4201007,Sandália / chinelo feminino,subitem,4
+4201008,Sandália / chinelo infantil,subitem,4
+4201015,Bolsa,subitem,4
+4201040,Mochila,subitem,4
+4201063,Tênis,subitem,4
+4201098,Sandália/chinelo,subitem,4
+43,Joias e bijuterias,subgrupo,4
+4301,Joias e bijuterias,item,4
+4301001,Bijuteria,subitem,4
+4301002,Joia,subitem,4
+4301004,Relógio de pulso,subitem,4
+44,Tecidos e armarinho,subgrupo,4
+4401,Tecidos e armarinho,item,4
+4401001,Tecido,subitem,4
+4401002,Artigos de armarinho,subitem,4
+4401005,Acortinado (mosquiteiro),subitem,4
+5,Transportes,grupo,5
+51,Transportes,subgrupo,5
+5101,Transporte público,item,5
+5101001,Ônibus urbano,subitem,5
+5101002,Táxi,subitem,5
+5101004,Trem,subitem,5
+5101006,Ônibus intermunicipal,subitem,5
+5101007,Ônibus interestadual,subitem,5
+5101010,Passagem aérea,subitem,5
+5101011,Metrô,subitem,5
+5101022,Transporte hidroviário,subitem,5
+5101026,Transporte escolar,subitem,5
+5101051,Transporte por aplicativo,subitem,5
+5101053,Integração transporte público,subitem,5
+5102,Veículo próprio,item,5
+5102001,Automóvel novo,subitem,5
+5102004,Emplacamento e licença,subitem,5
+5102005,Seguro voluntário de veículo,subitem,5
+5102006,Multa,subitem,5
+5102007,Óleo lubrificante,subitem,5
+5102009,Acessórios e peças,subitem,5
+5102010,Pneu,subitem,5
+5102011,Conserto de automóvel,subitem,5
+5102013,Estacionamento,subitem,5
+5102015,Pedágio,subitem,5
+5102019,Lubrificação e lavagem,subitem,5
+5102020,Automóvel usado,subitem,5
+5102037,Pintura de veículo,subitem,5
+5102051,Aluguel de veículo,subitem,5
+5102053,Motocicleta,subitem,5
+5104,Combustíveis (veículos),item,5
+5104001,Gasolina,subitem,5
+5104002,Etanol,subitem,5
+5104003,Óleo diesel,subitem,5
+5104005,Gás veicular,subitem,5
+6,Saúde e cuidados pessoais,grupo,6
+61,Produtos farmacêuticos e óticos,subgrupo,6
+6101,Produtos farmacêuticos,item,6
+6101001,Anti-infeccioso e antibiótico,subitem,6
+6101002,Analgésico e antitérmico,subitem,6
+6101003,Anti-inflamatório e antirreumático,subitem,6
+6101004,Antigripal e antitussígeno,subitem,6
+6101006,Dermatológico,subitem,6
+6101007,Antialérgico e broncodilatador,subitem,6
+6101009,Gastroprotetor,subitem,6
+6101010,Vitamina e fortificante,subitem,6
+6101011,Hormonal,subitem,6
+6101013,Psicotrópico e anorexígeno,subitem,6
+6101014,Hipotensor e hipocolesterolêmico,subitem,6
+6101051,Oftalmológico,subitem,6
+6101064,Antidiabético,subitem,6
+6101148,Neurológico,subitem,6
+6102,Produtos óticos,item,6
+6102002,Armação de óculos,subitem,6
+6102003,Óculos sem grau,subitem,6
+6102011,Lentes de óculos e de contato,subitem,6
+6102012,Óculos de grau,subitem,6
+62,Serviços de saúde,subgrupo,6
+6201,Serviços médicos e dentários,item,6
+6201002,Médico,subitem,6
+6201003,Dentista,subitem,6
+6201005,Aparelho ortodôntico,subitem,6
+6201006,Artigos ortopédicos,subitem,6
+6201007,Fisioterapeuta,subitem,6
+6201010,Psicólogo,subitem,6
+6202,Serviços laboratoriais e hospitalares,item,6
+6202003,Exame de laboratório,subitem,6
+6202004,Hospitalização e cirurgia,subitem,6
+6202006,Exame de imagem,subitem,6
+6203,Plano de saúde,item,6
+6203001,Plano de saúde,subitem,6
+63,Cuidados pessoais,subgrupo,6
+6301,Higiene pessoal,item,6
+6301001,Produto para cabelo,subitem,6
+6301002,Fralda descartável,subitem,6
+6301004,Produto para barba,subitem,6
+6301006,Produto para pele,subitem,6
+6301007,Produto para higiene bucal,subitem,6
+6301010,Produto para unha,subitem,6
+6301011,Perfume,subitem,6
+6301014,Desodorante,subitem,6
+6301015,Absorvente higiênico,subitem,6
+6301016,Sabonete,subitem,6
+6301017,Papel higiênico,subitem,6
+6301020,Artigos de maquiagem,subitem,6
+7,Despesas pessoais,grupo,7
+71,Serviços pessoais,subgrupo,7
+7101,Serviços pessoais,item,7
+7101001,Costureira,subitem,7
+7101005,Manicure,subitem,7
+7101009,Cabeleireiro,subitem,7
+7101010,Empregado doméstico,subitem,7
+7101011,Cabeleireiro e barbeiro,subitem,7
+7101014,Depilação,subitem,7
+7101034,Cartório,subitem,7
+7101036,Despachante,subitem,7
+7101076,Serviço bancário,subitem,7
+7101090,Conselho de classe,subitem,7
+7101144,Sobrancelha,subitem,7
+72,Recreação e fumo,subgrupo,7
+7201,Recreação,item,7
+7201001,Cinema,subitem,7
+7201002,CD e DVD,subitem,7
+7201003,Ingresso para jogo,subitem,7
+7201006,Clube,subitem,7
+7201010,Instrumento musical,subitem,7
+7201015,Tratamento de animais (clínica),subitem,7
+7201018,Tratamento de animais,subitem,7
+7201019,Bicicleta,subitem,7
+7201020,Alimento para animais,subitem,7
+7201023,Brinquedo,subitem,7
+7201052,Locação de DVD,subitem,7
+7201054,Casa noturna,subitem,7
+7201063,Jogos de azar,subitem,7
+7201067,Material de caça e pesca,subitem,7
+7201068,Motel,subitem,7
+7201090,Hospedagem,subitem,7
+7201095,Pacote turístico,subitem,7
+7201256,Serviço de higiene para animais,subitem,7
+7201266,"Cinema, teatro e concertos",subitem,7
+7202,Fumo,item,7
+7202041,Cigarro,subitem,7
+7203,Fotografia e filmagem,item,7
+7203001,Máquina fotográfica,subitem,7
+7203003,Revelação e cópia,subitem,7
+8,Educação,grupo,8
+81,"Cursos, leitura e papelaria",subgrupo,8
+8101,Cursos regulares,item,8
+8101001,Creche,subitem,8
+8101002,Pré-escola,subitem,8
+8101003,Ensino fundamental,subitem,8
+8101004,Ensino médio,subitem,8
+8101005,Ensino superior,subitem,8
+8101006,Pós-graduação,subitem,8
+8101008,Educação de jovens e adultos,subitem,8
+8101045,Curso técnico,subitem,8
+8102,Leitura,item,8
+8102001,Jornal diário,subitem,8
+8102002,Assinatura de jornal,subitem,8
+8102004,Revista,subitem,8
+8102005,Livro,subitem,8
+8102007,Livro didático,subitem,8
+8102008,Livro não didático,subitem,8
+8103,Papelaria,item,8
+8103001,Caderno,subitem,8
+8103002,Fotocópia,subitem,8
+8103014,Artigos de papelaria,subitem,8
+8104,Cursos diversos,item,8
+8104001,Curso preparatório,subitem,8
+8104002,Curso técnico,subitem,8
+8104003,Curso de idioma,subitem,8
+8104004,Curso de informática,subitem,8
+8104005,Autoescola,subitem,8
+8104006,Atividades físicas,subitem,8
+9,Comunicação,grupo,9
+91,Comunicação,subgrupo,9
+9101,Comunicação,item,9
+9101001,Correio,subitem,9
+9101002,Plano de telefonia fixa,subitem,9
+9101003,Telefone público,subitem,9
+9101008,Plano de telefonia móvel,subitem,9
+9101010,Tv por assinatura,subitem,9
+9101018,Acesso à internet,subitem,9
+9101019,Aparelho telefônico,subitem,9
+9101021,Telefone com internet - pacote,subitem,9
+9101022,TV por assinatura com internet,subitem,9
+9101115,Serviços de streaming,subitem,9
+9101116,"Combo de telefonia, internet e tv por assinatura",subitem,9

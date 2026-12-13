@@ -34,7 +34,7 @@ ANO_INICIAL = 2000
 
 
 def _fechada(ano: int, hoje: date) -> bool:
-    # o ano anterior ainda é rebaixado porque recebe revisões no começo do ano seguinte
+    # o ano anterior ainda é baixado de novo porque recebe revisões no começo do ano seguinte
     return ano < hoje.year - 1
 
 
