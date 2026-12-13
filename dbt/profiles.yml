@@ -1,0 +1,7 @@
+radar:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('DADOS_DIR', '../data') }}/radar.duckdb"
+      threads: 4

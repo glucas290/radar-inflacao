@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: stg_sgs
+    data_tests:
+      - chave_unica:
+          arguments:
+            colunas: [serie, data]
+    columns:
+      - name: valor
+        data_tests: [not_null]
+
+  - name: stg_focus
+    data_tests:
+      - chave_unica:
+          arguments:
+            colunas: [data_coleta, mes_referencia]
+    columns:
+      - name: mediana
+        data_tests: [not_null]
+
+  - name: stg_sidra
+    data_tests:
+      - chave_unica:
+          arguments:
+            colunas: [tabela, mes, codigo_item, medida]
+
+  - name: dim_item
+    columns:
+      - name: codigo_item
+        data_tests: [unique, not_null]
+
+  - name: dim_calendario
+    columns:
+      - name: mes
+        data_tests: [unique, not_null]
+
+  - name: fato_ipca
+    data_tests:
+      - chave_unica:
+          arguments:
+            colunas: [mes, codigo_item]
+    columns:
+      - name: codigo_item
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_item')
+                field: codigo_item
+
+  - name: fato_ipca15
+    data_tests:
+      - chave_unica:
+          arguments:
+            colunas: [mes, codigo_item]
+
+  - name: fato_divulgacao
+    columns:
+      - name: mes
+        data_tests: [unique, not_null]
+      - name: ipca_publicado_em
+        data_tests: [not_null]
+
+  - name: mart_focus_real
+    columns:
+      - name: mes
+        data_tests: [unique, not_null]

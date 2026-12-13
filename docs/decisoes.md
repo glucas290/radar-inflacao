@@ -16,3 +16,24 @@ Partições: ano (BC: SGS e Focus) e mês por tabela (IBGE).
 
 A alternativa era baixar tudo sempre. São poucos megabytes, mas seriam centenas de
 chamadas por dia em API pública, sem necessidade.
+
+## Chave do item pelo código da estrutura
+
+As tabelas 1419 (2012-2019) e 7060 (2020 em diante) usam ids diferentes para alguns itens.
+Uso o código do nome ("1101002.Arroz") como chave e o nome mais recente como rótulo.
+
+## Símbolos do IBGE e quarentena
+
+"-" é zero e entra como zero. "...", ".." e "X" são dado indisponível: a linha fica em
+`silver.quarentena_sidra` com o motivo. Um teste falha se passar de 3% das linhas.
+
+## Data de divulgação estimada
+
+O backtest precisa saber quando cada número ficou público. Uso a data informada pelo IBGE,
+mas os meses republicados depois perderam a original. Quando ela passa de 20 dias do fim do
+mês, estimo como fim do mês + 8 dias e marco em `ipca_data_estimada`.
+
+## Contra o que o modelo compete
+
+`gold.mart_focus_real` guarda a mediana do Focus na véspera de cada divulgação, que é a
+comparação mais difícil. No backtest, cada previsão é comparada ao Focus da mesma data.
