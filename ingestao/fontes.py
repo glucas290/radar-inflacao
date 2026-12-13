@@ -18,8 +18,8 @@ class Particao:
     fechada: bool = False
 
 
-# 1 e 3698 são o dólar (diário e média mensal), 190 o IPA-DI, 7450 o IPA-M
-SERIES_SGS = {433: "ipca", 7450: "ipa_m", 190: "ipa_di", 3698: "dolar_mensal", 1: "dolar_diario"}
+# 1 e 3698 são o dólar (diário e média mensal), 190 o IPA-DI, 7450 o IPA-M, 7478 o IPCA-15
+SERIES_SGS = {433: "ipca", 7478: "ipca15", 7450: "ipa_m", 190: "ipa_di", 3698: "dolar_mensal", 1: "dolar_diario"}
 
 # tabela do SIDRA: variáveis de variação mensal e peso
 TABELAS_SIDRA = {

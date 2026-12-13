@@ -7,7 +7,7 @@ expectativa do mercado (Focus).
 
 - [x] Ingestão (bronze)
 - [x] Modelagem e testes de qualidade (silver e gold)
-- [ ] Previsão e backtest
+- [x] Previsão e backtest
 - [ ] Automação
 - [ ] Painel
 - [ ] Publicação
@@ -20,7 +20,10 @@ python -m venv .venv
 pip install -r requirements.txt
 python -m ingestao.ingerir
 cd dbt && dbt build --profiles-dir . && cd ..
+python -m modelos.backtest
+python -m modelos.diagnostico
+python -m modelos.prever
 python -m pytest
 ```
 
-As decisões técnicas estão em [docs/decisoes.md](docs/decisoes.md).
+Resultados do backtest em [docs/analise.md](docs/analise.md). As decisões técnicas estão em [docs/decisoes.md](docs/decisoes.md).
