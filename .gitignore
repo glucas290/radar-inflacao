@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# dados são gerados pelo pipeline
+data/
+*.duckdb
+*.duckdb.wal
+
+# dbt e MLflow
+target/
+dbt_packages/
+logs/
+mlruns/
+
+.env
+.vscode/
+
